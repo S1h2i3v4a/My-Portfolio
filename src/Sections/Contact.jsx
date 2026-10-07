@@ -94,16 +94,16 @@ export default function Contact() {
   };
 
   const inputClasses = (field) =>
-    `w-full rounded-lg bg-white/[0.04] px-4 py-3 text-sm text-white placeholder:text-gray-500 outline-none transition-colors border ${
+    `w-full rounded-lg bg-white/[0.08] px-4 py-3 text-sm text-white font-semibold placeholder:text-gray-300 outline-none transition-colors border shadow-inner ${
       errors[field]
-        ? "border-red-500/60"
-        : "border-white/10 focus:border-violet-400/60"
+        ? "border-red-500/80"
+        : "border-white/20 focus:border-violet-400 focus:bg-white/[0.12]"
     }`;
 
   return (
     <section
       id="contact"
-      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#0a0a0f] px-6 py-20 text-white md:px-10"
+      className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-transparent px-6 py-20 text-white md:px-10"
     >
       <Particles
         id="contact-particles"
@@ -154,16 +154,16 @@ export default function Contact() {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="rounded-2xl border border-white/10 bg-white/[0.03] p-8 shadow-xl backdrop-blur-sm"
+          className="rounded-2xl border border-white/20 bg-white/[0.08] p-8 shadow-2xl backdrop-blur-md"
         >
-          <h2 className="mb-6 text-3xl font-bold">
+          <h2 className="mb-6 text-3xl font-extrabold text-white drop-shadow">
             Let's work <span className="text-violet-400">together</span>
           </h2>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
             {/* Name */}
             <div className="flex flex-col">
-              <label className="mb-1 text-sm font-medium">
+              <label className="mb-1 text-sm font-bold text-white tracking-wide">
                 Your name <span className="text-red-400">*</span>
               </label>
               <input
@@ -175,13 +175,13 @@ export default function Contact() {
                 className={inputClasses("name")}
               />
               {errors.name && (
-                <p className="mt-1 text-xs text-red-400">{errors.name}</p>
+                <p className="mt-1 text-xs text-red-400 font-bold">{errors.name}</p>
               )}
             </div>
 
             {/* Email */}
             <div className="flex flex-col">
-              <label className="mb-1 text-sm font-medium">
+              <label className="mb-1 text-sm font-bold text-white tracking-wide">
                 Your email <span className="text-red-400">*</span>
               </label>
               <input
@@ -193,43 +193,43 @@ export default function Contact() {
                 className={inputClasses("email")}
               />
               {errors.email && (
-                <p className="mt-1 text-xs text-red-400">{errors.email}</p>
+                <p className="mt-1 text-xs text-red-400 font-bold">{errors.email}</p>
               )}
             </div>
 
             {/* Service */}
             <div className="flex flex-col">
-              <label className="mb-1 text-sm font-medium">
+              <label className="mb-1 text-sm font-bold text-white tracking-wide">
                 Service needed <span className="text-red-400">*</span>
               </label>
               <select
                 name="service"
                 value={formData.service}
                 onChange={handleChange}
-                className={`${inputClasses("service")} text-white`}
+                className={`${inputClasses("service")} text-white font-bold`}
               >
-                <option value="" disabled className="bg-[#0a0a0f]">
+                <option value="" disabled className="bg-[#0a0a0f] text-white">
                   Something in mind?
                 </option>
-                <option value="web" className="bg-[#0a0a0f]">
+                <option value="web" className="bg-[#0a0a0f] text-white">
                   Web development
                 </option>
-                <option value="mobile" className="bg-[#0a0a0f]">
+                <option value="mobile" className="bg-[#0a0a0f] text-white">
                   Mobile application
                 </option>
-                <option value="other" className="bg-[#0a0a0f]">
+                <option value="other" className="bg-[#0a0a0f] text-white">
                   Other
                 </option>
               </select>
               {errors.service && (
-                <p className="mt-1 text-xs text-red-400">{errors.service}</p>
+                <p className="mt-1 text-xs text-red-400 font-bold">{errors.service}</p>
               )}
             </div>
 
             {/* Budget — conditional */}
             {formData.service && formData.service !== "other" && (
               <div className="flex flex-col">
-                <label className="mb-1 text-sm font-medium">
+                <label className="mb-1 text-sm font-bold text-white tracking-wide">
                   Budget <span className="text-red-400">*</span>
                 </label>
                 <input
@@ -241,7 +241,7 @@ export default function Contact() {
                   className={inputClasses("budget")}
                 />
                 {errors.budget && (
-                  <p className="mt-1 text-xs text-red-400">
+                  <p className="mt-1 text-xs text-red-400 font-bold">
                     {errors.budget}
                   </p>
                 )}
@@ -250,7 +250,7 @@ export default function Contact() {
 
             {/* Idea */}
             <div className="flex flex-col">
-              <label className="mb-1 text-sm font-medium">
+              <label className="mb-1 text-sm font-bold text-white tracking-wide">
                 Tell me about your idea <span className="text-red-400">*</span>
               </label>
               <textarea
@@ -262,7 +262,7 @@ export default function Contact() {
                 className={inputClasses("idea")}
               />
               {errors.idea && (
-                <p className="mt-1 text-xs text-red-400">{errors.idea}</p>
+                <p className="mt-1 text-xs text-red-400 font-bold">{errors.idea}</p>
               )}
             </div>
 

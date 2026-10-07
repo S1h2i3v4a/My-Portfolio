@@ -3,45 +3,48 @@ import {
   useScroll,
   useTransform,
   motion,
-  useAnimationFrame,
-  useMotionValue,
 } from "framer-motion";
+import { Sparkles, Code2, Brain, Database, Rocket, Laptop } from "lucide-react";
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
-// Since I don't have professional work experience yet, this timeline tracks
-// my actual learning journey through self-built projects — update as you go.
 const experiences = [
   {
-    role: "Started Web Dev Basics",
-    company: "Self-taught · HTML, CSS, JS",
-    duration: "Year 1",
+    role: "Foundations & Core Algorithms",
+    company: "Self-Taught & B.Tech CSE",
+    duration: "Year 1 - 2",
+    icon: Code2,
+    color: "from-blue-500 to-indigo-600",
     description:
-      "Began with the fundamentals — HTML, CSS, and JavaScript. Built small static pages and a Calculator to get comfortable with logic and DOM manipulation.",
+      "Mastered Java Data Structures & Algorithms (400+ problems solved on GeeksforGeeks). Built early DOM manipulation web projects including Calculator, Weather App, and custom UI components.",
   },
   {
-    role: "React & Frontend Projects",
-    company: "To-Do List, LinkedIn Clone, Reusable Components",
-    duration: "Year 2",
+    role: "Full-Stack Web Engineering",
+    company: "MERN Stack & Developer Tools",
+    duration: "Year 2 - 3",
+    icon: Laptop,
+    color: "from-pink-500 to-rose-600",
     description:
-      "Moved into React, learning components, hooks, and state management. Built a To-Do app, reusable React components, and a LinkedIn Clone to practice real UI patterns.",
+      "Engineered production-grade web platforms: MockAPI Generator (custom REST endpoints), Blog Management System (BMS with JWT & Socket.io), MERN Expense Manager, and React E-Commerce Store.",
   },
   {
-    role: "Full Stack (MERN)",
-    company: "Blog Management, Expense Management",
-    duration: "Year 2 – 3",
+    role: "Data Engineering & AI/ML",
+    company: "ETL Pipelines & Deep Learning",
+    duration: "Year 3",
+    icon: Brain,
+    color: "from-purple-500 to-indigo-600",
     description:
-      "Started connecting frontend with backend — Node.js, Express, MongoDB. Built a Blog Management app and an Expense Management system to understand CRUD, auth, and APIs end to end.",
+      "Engineered automated E-Commerce Data Cleaning Engine (CSV/JSON multi-source ETL), Loan Approval Credit Risk Predictor (Scikit-Learn), and Skin Disease Detection System (CNN/TensorFlow).",
   },
   {
-    role: "Exploring AI / ML",
-    company: "Loan Approval Model, Skin Disease Detection (CNN)",
-    duration: "Currently",
+    role: "Placement Preparation & Open Source",
+    company: "Active Repository Sync",
+    duration: "Present",
+    icon: Rocket,
+    color: "from-emerald-500 to-teal-600",
     description:
-      "Diving into machine learning alongside DSA practice in Java — built a Loan Approval prediction model and a CNN-based skin disease detection system. Now preparing for placements while continuing to build.",
+      "Refining core Computer Science fundamentals, continuous algorithm practice in Java, and actively expanding open-source GitHub projects for software engineering roles.",
   },
 ];
 
-// ─── Mobile detection hook ────────────────────────────────────────────────────
 function useIsMobile() {
   const [isMobile, setIsMobile] = useState(
     typeof window !== "undefined" ? window.innerWidth < 768 : false
@@ -54,183 +57,60 @@ function useIsMobile() {
   return isMobile;
 }
 
-// ─── Sub-component: one journey card ─────────────────────────────────────────
-function ExperienceItem({ exp, idx, start, end, scrollYProgress, layout }) {
-  const opacity = useTransform(scrollYProgress, [start, end], [0, 1]);
-  const y = useTransform(scrollYProgress, [start, end], [30, 0]);
-  const x = useTransform(scrollYProgress, [start, end], [-2, 0]);
-
-  const isDesktop = layout === "desktop";
-  const isEven = idx % 2 === 0;
-
-  return (
-    <motion.article
-      style={
-        isDesktop
-          ? { opacity, y, position: "absolute", bottom: isEven ? 12 : undefined, top: isEven ? undefined : 12 }
-          : { opacity, x }
-      }
-      className={
-        isDesktop
-          ? `w-[320px] rounded-2xl border border-white/10 bg-gray-900/80 backdrop-blur-sm p-7 shadow-lg transition-all duration-[400ms]`
-          : `w-[90vw] max-w-sm rounded-2xl border border-white/10 bg-gray-900/80 backdrop-blur-sm p-5 shadow-lg ml-6 transition-all duration-[400ms]`
-      }
-    >
-      <h3 className="text-lg font-semibold break-words">{exp.role}</h3>
-      <p className="text-sm text-gray-400 mt-1 mb-3">
-        {exp.company} · {exp.duration}
-      </p>
-      <p className="text-sm text-gray-300 leading-relaxed break-words">{exp.description}</p>
-    </motion.article>
-  );
-}
-
-// ─── Desktop layout ───────────────────────────────────────────────────────────
-function DesktopTimeline({ scrollYProgress, thresholds, lineSize }) {
-  return (
-    <div className="relative flex justify-between items-center min-w-0 w-full max-w-7xl">
-      {/* Faint guide line */}
-      <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[3px] rounded-full bg-white/10" />
-
-      {/* Animated progress line */}
-      <motion.div
-        className="absolute left-0 top-1/2 -translate-y-1/2 h-[3px] rounded-full bg-white origin-left"
-        style={{ width: lineSize }}
-      />
-
-      {/* Items */}
-      {experiences.map((exp, i) => (
-        <div key={i} className="relative flex flex-col items-center">
-          {/* Dot */}
-          <motion.div
-            className="relative z-10 w-7 h-7 rounded-full bg-white shadow-[0_0_0_8px_rgba(255,255,255,0.07)]"
-            style={{ scale: useTransform(scrollYProgress, [thresholds[i] - 0.15, thresholds[i]], [0.6, 1]), opacity: useTransform(scrollYProgress, [thresholds[i] - 0.15, thresholds[i]], [0.3, 1]) }}
-          />
-          {/* Card above / below alternating */}
-          <ExperienceItem
-            exp={exp}
-            idx={i}
-            start={i === 0 ? 0 : thresholds[i - 1]}
-            end={thresholds[i]}
-            scrollYProgress={scrollYProgress}
-            layout="desktop"
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ─── Mobile layout ────────────────────────────────────────────────────────────
-function MobileTimeline({ scrollYProgress, thresholds, lineSize }) {
-  return (
-    <div className="relative flex flex-col gap-10 w-full max-w-md ml-10">
-      {/* Faint guide line (vertical) */}
-      <div className="absolute left-0 top-0 bottom-0 w-[3px] rounded-full bg-white/10" />
-      {/* Animated progress line */}
-      <motion.div
-        className="absolute left-0 top-0 w-[3px] rounded-full bg-white origin-top"
-        style={{ height: lineSize }}
-      />
-
-      {experiences.map((exp, i) => (
-        <div key={i} className="relative flex items-start">
-          {/* Dot */}
-          <div className="absolute -left-[22px] top-3 z-10 w-6 h-6 rounded-full bg-white shadow-[0_0_0_6px_rgba(255,255,255,0.07)]" />
-          <ExperienceItem
-            exp={exp}
-            idx={i}
-            start={i === 0 ? 0 : thresholds[i - 1]}
-            end={thresholds[i]}
-            scrollYProgress={scrollYProgress}
-            layout="mobile"
-          />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// ─── Main section ─────────────────────────────────────────────────────────────
 export default function Experience() {
-  const sectionRef = useRef(null);
   const isMobile = useIsMobile();
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
-  });
-
-  const thresholds = useMemo(
-    () => experiences.map((_, i) => (i + 1) / experiences.length),
-    []
-  );
-
-  // Convert 0–1 progress to a CSS percentage width/height
-  const sceneHeight = isMobile ? 160 * experiences.length : 120 * experiences.length;
-
-  const lineSize = useTransform(
-    scrollYProgress,
-    [0, 1],
-    ["0%", "100%"]
-  );
-
   return (
-    <section
-      id="experience"
-      ref={sectionRef}
-      className="relative bg-black text-white"
-      style={{ height: `${sceneHeight}vh`, minHeight: `${120 * experiences.length}px` }}
-    >
-      <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden px-6">
-        {/* Ambient blobs */}
-        <div
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            top: "10%", left: "-5%",
-            width: 340, height: 340,
-            background: "linear-gradient(135deg, #1cd8d2, #302b63)",
-            opacity: 0.14,
-            filter: "blur(130px)",
-          }}
-        />
-        <div
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            bottom: "5%", right: "-5%",
-            width: 300, height: 300,
-            background: "linear-gradient(135deg, #302b63, #0bf8)",
-            opacity: 0.12,
-            filter: "blur(110px)",
-          }}
-        />
-
-        <motion.h2
-          className="relative z-10 text-4xl sm:text-5xl font-bold mt-5 mb-16 text-center bg-clip-text text-transparent"
-          style={{ backgroundImage: "linear-gradient(135deg, #1cd8d2, #0bf8, #302b63)" }}
-          initial={{ opacity: 0, y: -30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          viewport={{ once: true }}
-        >
-          My Journey
-        </motion.h2>
-
-        <div className="relative z-10 w-full flex justify-center px-4">
-          {isMobile ? (
-            <MobileTimeline
-              scrollYProgress={scrollYProgress}
-              thresholds={thresholds}
-              lineSize={lineSize}
-            />
-          ) : (
-            <DesktopTimeline
-              scrollYProgress={scrollYProgress}
-              thresholds={thresholds}
-              lineSize={lineSize}
-            />
-          )}
+    <section id="experience" className="relative text-white py-24 z-10">
+      <div className="max-w-6xl mx-auto px-6">
+        
+        {/* Section Header */}
+        <div className="text-center mb-16">
+          <span className="px-4 py-1.5 rounded-full bg-pink-500/10 text-pink-400 text-xs font-semibold uppercase tracking-widest border border-pink-500/20 inline-flex items-center gap-2 mb-3">
+            <Sparkles className="w-3.5 h-3.5" /> Technical Journey
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            Learning & Development <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400">Milestones</span>
+          </h2>
+          <p className="text-white font-bold text-sm sm:text-base max-w-2xl mx-auto mt-3 drop-shadow">
+            Chronological progression from foundational algorithm practice to full-stack systems and machine learning models.
+          </p>
         </div>
+
+        {/* 3D Timeline Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          {experiences.map((exp, idx) => {
+            const Icon = exp.icon;
+            return (
+              <motion.div
+                key={idx}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                whileHover={{ rotateX: 6, rotateY: -6, scale: 1.02 }}
+                transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                style={{ perspective: 1000, transformStyle: "preserve-3d" }}
+                className="relative rounded-2xl bg-gradient-to-b from-white/[0.08] to-white/[0.02] border border-white/20 p-7 backdrop-blur-xl shadow-2xl hover:border-pink-500/50 transition-all duration-300"
+              >
+                <div className="flex items-center justify-between mb-4">
+                  <div className={`p-3 rounded-xl bg-gradient-to-r ${exp.color} text-white shadow-lg`}>
+                    <Icon className="w-5 h-5 font-bold" />
+                  </div>
+                  <span className="px-3 py-1 rounded-full text-xs font-extrabold bg-white/15 text-white border border-white/20 shadow-sm">
+                    {exp.duration}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-extrabold text-white mb-1 drop-shadow">{exp.role}</h3>
+                <p className="text-xs font-bold text-pink-300 mb-3">{exp.company}</p>
+                <p className="text-xs sm:text-sm text-white font-bold leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
+                  {exp.description}
+                </p>
+              </motion.div>
+            );
+          })}
+        </div>
+
       </div>
     </section>
   );

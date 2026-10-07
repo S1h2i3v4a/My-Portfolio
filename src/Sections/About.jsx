@@ -1,179 +1,163 @@
 import { motion } from "framer-motion";
+import { Code2, Brain, Database, Rocket, ArrowRight, Award, Terminal } from "lucide-react";
 import profileImg from "../assets/astro.png";
-import S from "../assets/S.mp4";
 
-const STATS = [
-  { label: "Status", value: "B.Tech CSE" },
-  { label: "Core", value: "DSA in Java" },
-  { label: "Exploring", value: "AI / ML" },
+const HIGHLIGHTS = [
+  {
+    icon: Code2,
+    title: "Java & Algorithm Mastery",
+    desc: "400+ Data Structures & Algorithms problem solutions on GeeksforGeeks utilizing Java.",
+  },
+  {
+    icon: Database,
+    title: "Full-Stack MERN Architecture",
+    desc: "Production-grade web apps (Blog Management System, MERN Expense Tracker, React E-Commerce).",
+  },
+  {
+    icon: Brain,
+    title: "AI & Data Systems",
+    desc: "Multi-source ETL data cleaning engines, predictive machine learning credit classifiers & CNN vision models.",
+  },
 ];
 
-const fadeUp = {
-  initial: { opacity: 0, y: 24 },
-  whileInView: { opacity: 1, y: 0 },
-  transition: { duration: 0.6 },
-  viewport: { once: true, amount: 0.4 },
-};
-
-const slideLeft = {
-  initial: { opacity: 0, x: -30 },
-  whileInView: { opacity: 1, x: 0 },
-  transition: { duration: 0.6 },
-  viewport: { once: true, amount: 0.4 },
-};
+const STATS = [
+  { label: "Degree", value: "B.Tech CSE" },
+  { label: "Institution", value: "UIT Allahabad" },
+  { label: "Core Lang", value: "Java & JS" },
+  { label: "GFG Solved", value: "400+" },
+];
 
 export default function About() {
   return (
     <section
       id="about"
-      className="relative min-h-screen bg-black text-white flex items-center justify-center overflow-hidden py-20 px-6 md:px-10"
+      className="relative min-h-screen bg-transparent text-white flex items-center justify-center overflow-hidden py-24 px-6 md:px-10 z-10"
     >
-      <video
-        aria-hidden="true"
-        src={S}
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover opacity-30 pointer-events-none filter blur-sm z-0"
-      />
-      {/* Floating blobs */}
-      {[
-        {
-          top: "10%",
-          left: "0",
-          size: 360,
-          delay: "0s",
-          colors: "from-[#302663] via-[#0bf8] to-[#1cd8d2]",
-        },
-        {
-          bottom: "0",
-          right: "10%",
-          size: 420,
-          delay: "300ms",
-          colors: "from-[#302663] via-[#0bf8] to-[#1cd8d2]",
-        },
-        {
-          top: "50%",
-          left: "50%",
-          size: 220,
-          delay: "0s",
-          colors: "from-[#302663] via-[#0bf8] to-[#1cd8d2]",
-        },
-      ].map((b, i) => (
-        <div
-          key={i}
-          className="pointer-events-none absolute rounded-full animate-pulse"
-          style={{
-            top: b.top,
-            left: b.left,
-            bottom: b.bottom,
-            right: b.right,
-            width: b.size,
-            height: b.size,
-            opacity: i === 2 ? 0.1 : 0.2,
-            filter: "blur(120px)",
-            animationDelay: b.delay,
-            background: `linear-gradient(to right, #302663, #0bf8, #1cd8d2)`,
-          }}
-        />
-      ))}
-
-      {/* Content wrapper */}
-      <div className="relative z-10 w-full max-w-6xl mx-auto flex flex-col md:flex-row items-stretch gap-10">
-        {/* ── LEFT — Card ──────────────────────────────────────── */}
+      <div className="relative z-10 w-full max-w-6xl mx-auto">
+        
+        {/* Section Header */}
         <motion.div
-          {...slideLeft}
-          className="flex flex-col items-center md:items-start gap-6 md:w-1/2"
+          initial={{ opacity: 0, y: -20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16"
         >
-          {/* Avatar */}
+          <span className="px-4 py-1.5 rounded-full bg-pink-500/10 text-pink-400 text-xs font-semibold uppercase tracking-widest border border-pink-500/20 inline-flex items-center gap-2 mb-3 backdrop-blur-md">
+            <Rocket className="w-3.5 h-3.5" /> Digital Profile &amp; Journey
+          </span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+            About <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400">Shivam Keshari</span>
+          </h2>
+        </motion.div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          {/* LEFT COLUMN — Holographic 3D Card with Continuous Floating Motion */}
           <motion.div
-            whileHover={{ scale: 1.02 }}
-            transition={{ type: "spring", stiffness: 200, damping: 18 }}
-            className="relative rounded-2xl overflow-hidden shadow-2xl w-40 h-40 md:w-52 md:h-52
-              border border-[#1cd8d2]/25 bg-gradient-to-br from-[#1cd8d2]/20 to-[#302663]/20"
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            animate={{
+              y: [0, -10, 0],
+              rotateX: [0, 3, 0],
+              rotateY: [0, -3, 0],
+            }}
+            transition={{
+              opacity: { duration: 0.7 },
+              x: { duration: 0.7 },
+              y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
+              rotateX: { duration: 7, repeat: Infinity, ease: "easeInOut" },
+              rotateY: { duration: 8, repeat: Infinity, ease: "easeInOut" },
+            }}
+            viewport={{ once: true }}
+            style={{ perspective: 1000, transformStyle: "preserve-3d" }}
+            className="lg:col-span-5 flex flex-col items-center"
           >
-            <img
-              src={profileImg}
-              alt="Shivam Keshari"
-              className="absolute inset-0 w-full h-full object-cover select-none pointer-events-none"
-              loading="lazy"
-            />
+            <div className="relative rounded-3xl bg-gradient-to-b from-white/10 to-white/[0.02] p-6 border border-white/20 backdrop-blur-xl shadow-2xl w-full max-w-md text-center hover:border-pink-500/50 transition-colors">
+              
+              <div className="relative w-40 h-40 mx-auto mb-6 rounded-2xl overflow-hidden border-2 border-pink-500/30 shadow-xl">
+                <img
+                  src={profileImg}
+                  alt="Shivam Keshari"
+                  className="w-full h-full object-cover select-none pointer-events-none"
+                  loading="lazy"
+                />
+              </div>
+
+              <h3 className="text-2xl font-bold text-white mb-1">Shivam Keshari</h3>
+              <p className="text-xs font-semibold text-pink-400 mb-4">CSE Student &middot; Aspiring Software Development Engineer</p>
+
+              {/* Stats Grid */}
+              <div className="grid grid-cols-2 gap-2.5 my-4">
+                {STATS.map(({ label, value }) => (
+                  <div
+                    key={label}
+                    className="p-3 rounded-xl bg-white/[0.08] border border-white/20 text-center shadow-md"
+                  >
+                    <p className="text-[11px] text-white font-extrabold uppercase tracking-wider">{label}</p>
+                    <p className="text-base font-extrabold text-cyan-300 mt-0.5">{value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex items-center justify-center gap-3 mt-6">
+                <a
+                  href="#projects"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-extrabold text-xs text-white bg-gradient-to-r from-pink-500 to-purple-600 shadow-lg shadow-pink-500/30 hover:scale-105 transition"
+                >
+                  View Work <ArrowRight className="w-3.5 h-3.5" />
+                </a>
+                <a
+                  href="#contact"
+                  className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-extrabold text-xs text-white bg-white/20 hover:bg-white/30 border border-white/30 transition shadow-md"
+                >
+                  Get In Touch
+                </a>
+              </div>
+            </div>
           </motion.div>
 
-          {/* Name + role */}
-          <div className="text-center md:text-left">
-            <h2 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-white">
-              Shivam Keshari
-            </h2>
-            <p className="mt-2 text-lg text-white/90 font-semibold">
-              CSE Student &middot; Aspiring SDE
+          {/* RIGHT COLUMN — Developer Story */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="lg:col-span-7 flex flex-col justify-center"
+          >
+            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white mb-4 drop-shadow-md">
+              Building Scalable Software Systems &amp; Intelligent AI Solutions
+            </h3>
+
+            <p className="text-white font-bold leading-relaxed text-sm sm:text-base mb-4 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+              I am a Computer Science &amp; Engineering undergraduate driven by a strong passion for software architecture, full-stack web engineering, and data science. My journey started with building end-to-end web applications—ranging from a full-featured <span className="text-cyan-300 underline font-extrabold">Blog Management System</span> with JWT authentication and Socket.io real-time chat, to a <span className="text-pink-300 underline font-extrabold">MERN Expense Manager</span> and an interactive <span className="text-purple-300 underline font-extrabold">React E-Commerce Platform</span>.
             </p>
-            <p className="mt-3 text-sm text-gray-400 max-w-xs leading-relaxed">
-              Strengthening my fundamentals through DSA, building with React,
-              and applying ML to real problems — one project at a time.
+
+            <p className="text-white font-bold leading-relaxed text-sm sm:text-base mb-8 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
+              Advancing into Data Engineering and Machine Learning, I built an automated <span className="text-cyan-300 underline font-extrabold">E-Commerce Data Cleaning Engine</span> in Python to process messy multi-source streams (CSV/JSON), alongside a <span className="text-pink-300 underline font-extrabold">Skin Disease Detection CNN System</span> and a <span className="text-purple-300 underline font-extrabold">Loan Approval Predictive Classifier</span>. I actively hone my Data Structures &amp; Algorithms skills in Java (400+ GeeksforGeeks solutions), focusing on writing clean, scalable, production-ready code.
             </p>
-          </div>
 
-          {/* Stat cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full max-w-xs">
-            {STATS.map(({ label, value }, i) => (
-              <motion.div
-                key={label}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ delay: i * 0.05, duration: 0.4 }}
-                className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center"
-              >
-                <p className="text-xs text-gray-400">{label}</p>
-                <p className="font-semibold text-white mt-0.5">{value}</p>
-              </motion.div>
-            ))}
-          </div>
+            {/* Highlights List */}
+            <div className="space-y-4">
+              {HIGHLIGHTS.map(({ icon: Icon, title, desc }) => (
+                <div
+                  key={title}
+                  className="p-4 rounded-2xl bg-white/[0.06] border border-white/20 hover:border-pink-500/50 transition flex items-start gap-4 backdrop-blur-md shadow-lg"
+                >
+                  <div className="p-2.5 rounded-xl bg-pink-500/20 border border-pink-500/40 text-pink-300 flex-shrink-0">
+                    <Icon className="w-5 h-5 font-bold" />
+                  </div>
+                  <div>
+                    <h4 className="text-sm sm:text-base font-extrabold text-white mb-1">{title}</h4>
+                    <p className="text-xs sm:text-sm text-white font-bold leading-relaxed">{desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
 
-          {/* CTA buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 mt-2">
-            <a
-              href="#projects"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full font-medium text-white
-                bg-gradient-to-r from-pink-500 to-blue-500 shadow-lg hover:scale-105 transition-all duration-300"
-            >
-              View Projects
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full font-medium text-white/80
-                border border-white/20 bg-white/5 hover:bg-white/10 transition-all duration-300"
-            >
-              Get In Touch
-            </a>
-          </div>
-        </motion.div>
+          </motion.div>
 
-        {/* ── RIGHT — About Me text ─────────────────────────────── */}
-        <motion.div
-          {...fadeUp}
-          className="md:w-1/2 flex flex-col justify-center text-center md:text-left"
-        >
-          <h3 className="text-2xl sm:text-3xl font-bold mb-3 text-white">
-            About Me
-          </h3>
-          <p className="text-gray-300 leading-relaxed text-base sm:text-lg mb-4">
-            I'm a B.Tech CSE student who started with frontend and backend
-            basics — building projects like a LinkedIn Clone, Blog
-            Management app, Expense Management system, and a few React/MERN
-            apps (To-Do apps, Calculator, reusable React components) to get
-            comfortable with the full stack.
-          </p>
-          <p className="text-gray-400 leading-relaxed text-base mt-2">
-            From there I moved into AI/ML, building a Loan Approval
-            prediction model and a CNN-based skin disease detection system.
-            I don't have professional experience yet — what I have is
-            consistent practice, a growing GitHub, and a strong focus on DSA
-            in Java as I prepare for placements.
-          </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

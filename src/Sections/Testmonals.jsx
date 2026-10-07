@@ -33,7 +33,7 @@ export default function GithubStats() {
   return (
     <section
       id="githubstats"
-      className="relative min-h-screen w-full overflow-hidden bg-[#0a0a0f] px-6 py-20 text-white md:px-10"
+      className="relative min-h-screen w-full overflow-hidden bg-transparent px-6 py-20 text-white md:px-10"
     >
       {/* Ambient background glow */}
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[480px] -translate-x-1/2 rounded-full bg-violet-600/20 blur-[120px]" />
@@ -53,8 +53,8 @@ export default function GithubStats() {
         <h2 className="text-4xl font-bold leading-tight md:text-5xl">
           GitHub & Coding <span className="text-violet-400">Stats</span>
         </h2>
-        <p className="mt-4 text-sm text-gray-400">
-          Consistency over claims — live open-source analytics & problem solving metrics.
+        <p className="mt-4 text-sm sm:text-base text-white font-bold drop-shadow">
+          Consistency over claims — live open-source analytics &amp; problem solving metrics.
         </p>
       </motion.div>
 
@@ -69,28 +69,28 @@ export default function GithubStats() {
           transition={{ duration: 0.5 }}
           className="grid grid-cols-2 sm:grid-cols-4 gap-4"
         >
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center backdrop-blur-sm hover:border-violet-400/40 transition">
-            <FolderGit2 className="w-6 h-6 text-violet-400 mx-auto mb-2" />
+          <div className="rounded-2xl border border-white/20 bg-white/[0.08] p-5 text-center backdrop-blur-md shadow-lg hover:border-violet-400/50 transition">
+            <FolderGit2 className="w-6 h-6 text-violet-400 mx-auto mb-2 font-bold" />
             <p className="text-2xl sm:text-3xl font-extrabold text-white">{profileData.public_repos}</p>
-            <p className="text-xs text-gray-400 mt-1">Public Repositories</p>
+            <p className="text-xs sm:text-sm text-white font-bold mt-1">Public Repositories</p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center backdrop-blur-sm hover:border-violet-400/40 transition">
-            <Trophy className="w-6 h-6 text-amber-400 mx-auto mb-2" />
+          <div className="rounded-2xl border border-white/20 bg-white/[0.08] p-5 text-center backdrop-blur-md shadow-lg hover:border-violet-400/50 transition">
+            <Trophy className="w-6 h-6 text-amber-400 mx-auto mb-2 font-bold" />
             <p className="text-2xl sm:text-3xl font-extrabold text-white">400+</p>
-            <p className="text-xs text-gray-400 mt-1">GFG Solved</p>
+            <p className="text-xs sm:text-sm text-white font-bold mt-1">GFG Solved</p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center backdrop-blur-sm hover:border-violet-400/40 transition">
-            <Code className="w-6 h-6 text-pink-400 mx-auto mb-2" />
+          <div className="rounded-2xl border border-white/20 bg-white/[0.08] p-5 text-center backdrop-blur-md shadow-lg hover:border-violet-400/50 transition">
+            <Code className="w-6 h-6 text-pink-400 mx-auto mb-2 font-bold" />
             <p className="text-2xl sm:text-3xl font-extrabold text-white">5+</p>
-            <p className="text-xs text-gray-400 mt-1">Core Tech Stacks</p>
+            <p className="text-xs sm:text-sm text-white font-bold mt-1">Core Tech Stacks</p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 text-center backdrop-blur-sm hover:border-violet-400/40 transition">
-            <Activity className="w-6 h-6 text-emerald-400 mx-auto mb-2" />
+          <div className="rounded-2xl border border-white/20 bg-white/[0.08] p-5 text-center backdrop-blur-md shadow-lg hover:border-violet-400/50 transition">
+            <Activity className="w-6 h-6 text-emerald-400 mx-auto mb-2 font-bold" />
             <p className="text-2xl sm:text-3xl font-extrabold text-white">100%</p>
-            <p className="text-xs text-gray-400 mt-1">Open Source Code</p>
+            <p className="text-xs sm:text-sm text-white font-bold mt-1">Open Source Code</p>
           </div>
         </motion.div>
 

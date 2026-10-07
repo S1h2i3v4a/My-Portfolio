@@ -14,6 +14,10 @@ import {
   Layers,
   Code2,
   X,
+  Brain,
+  Terminal,
+  Zap,
+  Box,
 } from "lucide-react";
 
 // Asset imports
@@ -37,8 +41,72 @@ function useIsMobile() {
   return isMobile;
 }
 
-// ─── Top 6 Featured Projects Showcase Data ────────────────────────────────────
+// ─── Top Featured Projects Showcase Data ────────────────────────────────────
 const featuredProjects = [
+  {
+    id: "mockapi-generator",
+    title: "MockAPI Generator & Developer Platform",
+    category: "Full Stack",
+    link: "https://github.com/S1h2i3v4a/MockAPI-Generator",
+    demo: null,
+    bgColor: "#0f172a",
+    image: (isMobile) => (isMobile ? photo1 : img1),
+    status: "Completed",
+    techStack: ["React.js", "Node.js", "Express.js", "REST API", "JSON Schema", "Tailwind CSS"],
+    shortDescription:
+      "Interactive developer utility engineered to dynamically generate custom mock REST APIs, configurable JSON schemas, instant endpoints, and synthetic test datasets.",
+    keyFeatures: [
+      "Custom REST endpoint builder with dynamic routing, HTTP verbs, and payload definitions",
+      "Real-time JSON mock data generator with array repeat control & seed definitions",
+      "Instant API documentation view & copy-to-clipboard cURL snippet generator",
+      "Stateful browser storage & custom response delay simulation for frontend testing",
+    ],
+  },
+  {
+    id: "skin-detect-disease",
+    title: "Skin Disease Detection System (SkinDetect AI)",
+    category: "Machine Learning",
+    link: "https://github.com/S1h2i3v4a/Skin-Disease-Detection",
+    demo: null,
+    bgColor: "#1e1b4b",
+    image: (isMobile) => (isMobile ? photo2 : img2),
+    status: "Completed",
+    techStack: ["Python", "TensorFlow", "Keras", "CNN", "OpenCV", "Flask", "Jupyter"],
+    shortDescription:
+      "Deep learning computer vision classification system utilizing Convolutional Neural Networks (CNN) to diagnose and classify dermatological skin lesions from medical images.",
+    keyFeatures: [
+      "Multi-class Convolutional Neural Network (CNN) trained on dermatological image datasets",
+      "Image preprocessing pipeline featuring scaling, noise reduction, and data augmentation",
+      "Confidence scoring & diagnostic probability heatmap display for clinical insights",
+      "RESTful Python model inference API for real-time image diagnostic predictions",
+    ],
+  },
+  {
+    id: "expense-management",
+    title: "MERN Expense Management System",
+    category: "Full Stack",
+    link: "https://github.com/S1h2i3v4a/Expense_Management",
+    demo: null,
+    bgColor: "#3d1a00",
+    image: (isMobile) => (isMobile ? photo3 : img3),
+    status: "Completed",
+    techStack: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "Mongoose",
+      "Tailwind CSS",
+    ],
+    shortDescription:
+      "Full-stack financial tracking application allowing users to log daily expenses, monitor income streams, visualize budget breakdowns, and analyze financial health.",
+    keyFeatures: [
+      "Interactive income & expense transaction ledger with category classification",
+      "Real-time expense visualization charts and monthly budget health indicators",
+      "MERN stack RESTful API backend with MongoDB persistent data storage",
+      "User authentication and customizable spending categories",
+    ],
+  },
   {
     id: "e-commerce-cleaning",
     title: "E-Commerce Data Analyzer & Cleaning Engine",
@@ -65,7 +133,7 @@ const featuredProjects = [
     category: "Full Stack",
     link: "https://github.com/S1h2i3v4a/E-commerce",
     demo: null,
-    bgColor: "#0f172a",
+    bgColor: "#0f2027",
     image: (isMobile) => (isMobile ? photo3 : img3),
     status: "Completed",
     techStack: ["React.js", "Vite", "Tailwind CSS", "Context API", "JavaScript"],
@@ -106,32 +174,11 @@ const featuredProjects = [
       "Input validation pipelines using express-validator and centralized error logging",
     ],
   },
-  {
-    id: "expense-management",
-    title: "MERN Expense Management System",
-    category: "Full Stack",
-    link: "https://github.com/S1h2i3v4a/Expense_Management",
-    demo: null,
-    bgColor: "#3d1a00",
-    image: (isMobile) => (isMobile ? photo3 : img3),
-    status: "Completed",
-    techStack: [
-      "React.js",
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Mongoose",
-      "Tailwind CSS",
-    ],
-    shortDescription:
-      "Full-stack financial tracking application allowing users to log daily expenses, monitor income streams, visualize budget breakdowns, and analyze financial health.",
-    keyFeatures: [
-      "Interactive income & expense transaction ledger with category classification",
-      "Real-time expense visualization charts and monthly budget health indicators",
-      "MERN stack RESTful API backend with MongoDB persistent data storage",
-      "User authentication and customizable spending categories",
-    ],
-  },
+];
+
+// ─── All Repositories Catalogue ──────────────────────────────────────────────
+const allProjects = [
+  ...featuredProjects,
   {
     id: "loan-approval",
     title: "Loan Approval Predictive Classifier",
@@ -170,11 +217,6 @@ const featuredProjects = [
       "Responsive glassmorphism UI styled with pure CSS layout principles",
     ],
   },
-];
-
-// ─── All Repositories Catalogue ──────────────────────────────────────────────
-const allProjects = [
-  ...featuredProjects,
   {
     id: "react-todo",
     title: "Stateful React Task & To-Do Manager",
@@ -298,8 +340,6 @@ const categories = [
   "Full Stack",
   "Machine Learning",
   "Data Science",
-  "Mobile Development",
-  "DevOps",
   "Other",
 ];
 
@@ -335,7 +375,7 @@ export default function Projects() {
   }, [selectedCategory]);
 
   return (
-    <section id="projects" className="relative text-white bg-[#0a0a0f] py-12">
+    <section id="projects" className="relative text-white py-16 z-10">
       {/* ─── STICKY FEATURED SHOWCASE ─── */}
       <div
         ref={sectionRef}
@@ -346,8 +386,8 @@ export default function Projects() {
         }}
       >
         <div
-          className="sticky top-0 h-screen flex flex-col items-center justify-center transition-colors duration-[500ms] overflow-hidden px-4"
-          style={{ backgroundColor: activeProject.bgColor }}
+          className="sticky top-0 h-screen flex flex-col items-center justify-center transition-colors duration-[500ms] overflow-hidden px-4 backdrop-blur-[2px]"
+          style={{ backgroundColor: `${activeProject.bgColor}55` }}
         >
           {/* Header */}
           <div className="z-20 text-center mb-4 sm:mb-6">
@@ -365,7 +405,7 @@ export default function Projects() {
               className="absolute inset-0 z-[11] pointer-events-none rounded-2xl"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.55) 75%)",
+                  "linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.65) 75%)",
               }}
             />
 
@@ -384,12 +424,12 @@ export default function Projects() {
                   <img
                     src={p.image(isMobile)}
                     alt={p.title}
-                    className="rounded-2xl shadow-2xl object-cover border border-white/10"
+                    className="rounded-2xl shadow-2xl object-cover border border-white/15"
                     style={{
-                      height: isMobile ? "52vh" : "58vh",
+                      height: isMobile ? "50vh" : "56vh",
                       width: "auto",
                       maxWidth: "88vw",
-                      filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.75))",
+                      filter: "drop-shadow(0 20px 50px rgba(0,0,0,0.85))",
                       loading: "lazy",
                     }}
                   />
@@ -399,7 +439,7 @@ export default function Projects() {
 
             {/* Layout Placeholder */}
             <div
-              style={{ height: isMobile ? "52vh" : "58vh", visibility: "hidden" }}
+              style={{ height: isMobile ? "50vh" : "56vh", visibility: "hidden" }}
             >
               <img
                 src={featuredProjects[0].image(isMobile)}
@@ -420,11 +460,11 @@ export default function Projects() {
               </span>
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-bold text-white mb-2 transition-all">
+            <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2 drop-shadow-lg transition-all">
               {activeProject.title}
             </h3>
 
-            <p className="text-xs sm:text-sm text-white/80 line-clamp-2 max-w-xl mx-auto mb-3">
+            <p className="text-sm sm:text-base text-white font-bold line-clamp-2 max-w-xl mx-auto mb-3 drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)]">
               {activeProject.shortDescription}
             </p>
 
@@ -433,7 +473,7 @@ export default function Projects() {
               {activeProject.techStack.map((tech) => (
                 <span
                   key={tech}
-                  className="px-2 py-0.5 rounded text-[11px] font-medium bg-black/40 text-white/90 border border-white/10"
+                  className="px-2.5 py-0.5 rounded text-xs font-bold bg-black/70 text-white border border-white/25 backdrop-blur-md shadow-sm"
                 >
                   {tech}
                 </span>
@@ -468,7 +508,7 @@ export default function Projects() {
                 style={{
                   background:
                     i === activeIndex ? "#fff" : "rgba(255,255,255,0.3)",
-                  transform: i === activeIndex ? "scale(1.2)" : "scale(1)",
+                  transform: i === activeIndex ? "scale(1.25)" : "scale(1)",
                 }}
               />
             ))}
@@ -476,17 +516,17 @@ export default function Projects() {
         </div>
       </div>
 
-      {/* ─── ALL REPOSITORIES CATEGORIZED GRID ─── */}
-      <div className="max-w-7xl mx-auto px-6 pt-20 pb-12">
+      {/* ─── ALL REPOSITORIES CATEGORIZED GRID WITH 3D TILT EFFECT ─── */}
+      <div className="max-w-7xl mx-auto px-6 pt-24 pb-16">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/10 text-pink-400 text-xs font-semibold uppercase tracking-widest border border-pink-500/20 mb-3">
             <Code2 className="w-4 h-4" /> Repository Explorer
           </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-3">
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
             All Public GitHub Projects
           </h2>
-          <p className="text-white/60 text-sm sm:text-base max-w-2xl mx-auto">
-            Categorized repositories automatically ingested and synced from GitHub profile.
+          <p className="text-white/70 text-sm sm:text-base max-w-2xl mx-auto">
+            Categorized repositories ingested directly from GitHub profile featuring 3D dynamic perspective cards.
           </p>
 
           {/* Category Filter Pills */}
@@ -496,7 +536,7 @@ export default function Projects() {
                 cat === "All"
                   ? allProjects.length
                   : allProjects.filter((p) => p.category === cat).length;
-              if (cat !== "All" && count === 0) return null; // Hide empty categories
+              if (cat !== "All" && count === 0) return null;
               const isSelected = selectedCategory === cat;
               return (
                 <button
@@ -504,13 +544,13 @@ export default function Projects() {
                   onClick={() => setSelectedCategory(cat)}
                   className={`px-4 py-2 rounded-full text-xs font-semibold transition-all duration-300 flex items-center gap-1.5 ${
                     isSelected
-                      ? "bg-gradient-to-r from-pink-500 to-purple-600 text-white shadow-lg shadow-pink-500/25 scale-105"
+                      ? "bg-gradient-to-r from-pink-500 via-purple-600 to-indigo-600 text-white shadow-lg shadow-pink-500/25 scale-105"
                       : "bg-white/5 text-white/70 hover:bg-white/10 hover:text-white border border-white/10"
                   }`}
                 >
                   <Filter className="w-3 h-3" />
                   {cat}
-                  <span className="px-1.5 py-0.2 rounded-full bg-black/40 text-[10px] text-white/90">
+                  <span className="px-1.5 py-0.2 rounded-full bg-black/50 text-[10px] text-white/90">
                     {count}
                   </span>
                 </button>
@@ -519,10 +559,10 @@ export default function Projects() {
           </div>
         </div>
 
-        {/* Projects Grid */}
+        {/* 3D Projects Grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           <AnimatePresence>
             {filteredProjects.map((p) => (
@@ -532,13 +572,15 @@ export default function Projects() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.95 }}
-                transition={{ duration: 0.3 }}
-                className="group relative rounded-2xl bg-white/[0.03] border border-white/10 hover:border-pink-500/40 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-pink-500/10"
+                whileHover={{ rotateX: 6, rotateY: -6, scale: 1.03 }}
+                transition={{ type: "spring", stiffness: 260, damping: 20 }}
+                style={{ perspective: 1000, transformStyle: "preserve-3d" }}
+                className="group relative rounded-2xl bg-gradient-to-b from-white/[0.05] to-white/[0.01] border border-white/15 hover:border-pink-500/50 p-6 flex flex-col justify-between transition-all duration-300 shadow-2xl hover:shadow-pink-500/20 backdrop-blur-xl"
               >
                 <div>
                   {/* Category & Status */}
                   <div className="flex items-center justify-between mb-4">
-                    <span className="px-3 py-1 rounded-full text-xs font-medium bg-pink-500/15 text-pink-300 border border-pink-500/20">
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/15 text-pink-300 border border-pink-500/30">
                       {p.category}
                     </span>
                     <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-400">
@@ -547,10 +589,10 @@ export default function Projects() {
                   </div>
 
                   {/* Title & Description */}
-                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-pink-400 transition-colors">
+                  <h3 className="text-xl font-extrabold text-white mb-2 group-hover:text-cyan-300 transition-colors drop-shadow">
                     {p.title}
                   </h3>
-                  <p className="text-xs sm:text-sm text-white/70 mb-4 line-clamp-3 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-white font-bold mb-4 line-clamp-3 leading-relaxed drop-shadow-[0_1px_4px_rgba(0,0,0,0.8)]">
                     {p.shortDescription}
                   </p>
 
@@ -559,9 +601,9 @@ export default function Projects() {
                     {p.keyFeatures.slice(0, 3).map((feat, i) => (
                       <div
                         key={i}
-                        className="flex items-start gap-2 text-xs text-white/60"
+                        className="flex items-start gap-2 text-xs text-white font-bold"
                       >
-                        <span className="text-pink-400 font-bold">•</span>
+                        <span className="text-pink-400 font-extrabold">•</span>
                         <span className="line-clamp-1">{feat}</span>
                       </div>
                     ))}
@@ -574,7 +616,7 @@ export default function Projects() {
                     {p.techStack.map((tech) => (
                       <span
                         key={tech}
-                        className="px-2 py-0.5 rounded text-[10px] font-medium bg-white/5 text-white/80 border border-white/10"
+                        className="px-2 py-0.5 rounded text-[10px] font-bold bg-white/10 text-white border border-white/20 shadow-sm"
                       >
                         {tech}
                       </span>
@@ -587,14 +629,14 @@ export default function Projects() {
                       href={p.link}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/80 hover:text-pink-400 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-white hover:text-cyan-300 transition-colors"
                     >
-                      <Github className="w-4 h-4" /> GitHub
+                      <Github className="w-4 h-4 font-bold" /> GitHub
                     </a>
 
                     <button
                       onClick={() => setActiveModalProject(p)}
-                      className="inline-flex items-center gap-1.5 text-xs font-semibold text-pink-400 hover:text-pink-300 transition-colors"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-pink-300 hover:text-pink-200 transition-colors"
                     >
                       Full Details <ExternalLink className="w-3.5 h-3.5" />
                     </button>

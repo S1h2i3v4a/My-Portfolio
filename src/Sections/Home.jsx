@@ -1,42 +1,29 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
-import { FaTwitter, FaLinkedin, FaGithub } from "react-icons/fa";
-import ParticlesBackground from "../Componets/ParticleBackground";
+import { FaTwitter, FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
+import { Sparkles, ArrowUpRight, Terminal, FileText, Code2, ShieldCheck, Box } from "lucide-react";
 import avatarImg from "../assets/avatar.png";
+import HeroSphereCore from "../Componets/3d/HeroSphereCore";
 
-// Typewriter roles — updated to reflect AI/ML + DSA + Web Dev focus
-const ROLES = ["AI/ML Enthusiast", "DSA Problem Solver (Java)", "Web Developer"];
+const ROLES = [
+  "Software Engineer",
+  "Full Stack Developer",
+  "AI & Data Science Enthusiast",
+  "Java & DSA Problem Solver",
+];
 
-// Social links
 const SOCIALS = [
-  {
-    icon: FaTwitter,
-    label: "Twitter",
-    href: "https://x.com/ShivamK11959343",
-  },
   { icon: FaGithub, label: "GitHub", href: "https://github.com/S1h2i3v4a" },
   {
     icon: FaLinkedin,
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/shivam15keshari/",
   },
+  { icon: FaTwitter, label: "Twitter", href: "https://x.com/ShivamK11959343" },
+  { icon: FaEnvelope, label: "Email", href: "mailto:shivamkeshari990@gmail.com" },
 ];
 
-// Framer Motion hover/tap variants for social icons
-const glowVariants = {
-  initial: { scale: 1, y: 0, filter: "drop-shadow(0 0 0 rgba(0,0,0,0))" },
-  hover: {
-    scale: 1.2,
-    y: -3,
-    filter:
-      "drop-shadow(0px 8px 16px rgba(13,88,204,0.9)) drop-shadow(0px 8px 16px rgba(16,185,129,0.8))",
-    transition: { type: "spring", stiffness: 300, damping: 15 },
-  },
-  tap: { scale: 0.95, y: 0, transition: { duration: 0.08 } },
-};
-
 export default function Home() {
-  // Typewriter state
   const roles = useMemo(() => ROLES, []);
   const [index, setIndex] = useState(0);
   const [subIndex, setSubIndex] = useState(0);
@@ -50,7 +37,7 @@ export default function Home() {
         if (!deleting && subIndex < current.length) {
           setSubIndex((v) => v + 1);
         } else if (!deleting && subIndex === current.length) {
-          setTimeout(() => setDeleting(true), 1200);
+          setTimeout(() => setDeleting(true), 1500);
         } else if (deleting && subIndex > 0) {
           setSubIndex((v) => v - 1);
         } else if (deleting && subIndex === 0) {
@@ -58,7 +45,7 @@ export default function Home() {
           setIndex((v) => (v + 1) % roles.length);
         }
       },
-      deleting ? 40 : 60,
+      deleting ? 35 : 55
     );
 
     return () => clearTimeout(timeout);
@@ -67,131 +54,121 @@ export default function Home() {
   return (
     <section
       id="home"
-      className="relative w-full h-screen bg-black overflow-hidden flex items-center"
+      className="relative w-full min-h-screen bg-transparent overflow-hidden flex items-center pt-28 pb-16 z-10"
     >
-      <ParticlesBackground />
-
-      {/* Gradient blobs */}
-      <div className="pointer-events-none absolute top-[-10%] left-0 w-[360px] h-[360px] rounded-full opacity-20 sm:opacity-10 blur-[120px] bg-gradient-to-r from-[#302663] via-[#0bf8] to-[#1cd8d2] animate-pulse" />
-      <div className="pointer-events-none absolute bottom-0 right-0 w-[420px] h-[420px] rounded-full opacity-15 sm:opacity-10 blur-[140px] bg-gradient-to-r from-[#302663] via-[#0bf8] to-[#1cd8d2] animate-pulse delay-500" />
-
-      {/* Main grid */}
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-        {/* ── LEFT SIDE ─────────────────────────────────────── */}
-        <div className="flex flex-col h-full justify-center text-center lg:text-left relative">
-          {/* Typewriter role */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        {/* LEFT COLUMN — Personal Introduction */}
+        <div className="lg:col-span-7 flex flex-col justify-center text-center lg:text-left">
+          
+          {/* Status Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: -15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-3 text-xl sm:text-2xl md:text-3xl font-semibold text-white min-h-[1.6em]"
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center justify-center lg:justify-start gap-2 mb-4"
           >
-            {roles[index].substring(0, subIndex)}
-            <span className="inline-block w-[2px] h-[1.2em] bg-white align-middle ml-1 animate-pulse" />
+            <span className="px-4 py-1.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 flex items-center gap-2 backdrop-blur-md shadow-lg shadow-emerald-500/5">
+              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+              Software Engineer &middot; Full Stack &amp; AI Core
+            </span>
           </motion.div>
 
-          {/* Heading */}
+          {/* Intro Heading */}
           <motion.h1
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1 }}
-            className="text-4xl sm:text-5xl lg:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#1cdad2] to-[#0bf8] drop-shadow-lg"
+            transition={{ duration: 0.8 }}
+            className="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight mb-2 drop-shadow-2xl"
           >
-            Hello, I'm <br />
-            <span className="text-white whitespace-nowrap">Shivam Keshari</span>
+            Hi, I'm <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-400 to-cyan-400">
+              Shivam Keshari
+            </span>
           </motion.h1>
 
-          {/* Paragraph */}
+          {/* Subheading / Roles */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-cyan-300 min-h-[2em] flex items-center justify-center lg:justify-start gap-2 mb-4 drop-shadow-lg"
+          >
+            <Terminal className="w-6 h-6 text-pink-400 flex-shrink-0" />
+            <span>{roles[index].substring(0, subIndex)}</span>
+            <span className="inline-block w-[3px] h-[1.1em] bg-cyan-400 align-middle ml-1 animate-pulse" />
+          </motion.div>
+
+          {/* Description */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="mt-6 text-base sm:text-lg text-gray-300 leading-relaxed max-w-xl mx-auto lg:mx-0"
+            transition={{ delay: 0.3, duration: 0.7 }}
+            className="text-base sm:text-lg text-white font-bold leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]"
           >
-            A B.Tech CSE student passionate about Data Structures &amp;
-            Algorithms, Machine Learning, and building clean, performant web
-            experiences. Currently exploring AI/ML projects and sharpening my
-            DSA skills in Java — always excited to build, learn, and ship.
+            Computer Science &amp; Engineering student specializing in <span className="text-cyan-300 underline decoration-pink-500 underline-offset-4 font-extrabold">Full-Stack MERN Web Development</span>, <span className="text-pink-300 underline decoration-purple-500 underline-offset-4 font-extrabold">Data Engineering ETL Pipelines</span>, and <span className="text-purple-300 underline decoration-cyan-500 underline-offset-4 font-extrabold">AI/ML Classification Systems</span>. Dedicated to writing clean algorithms in Java with 400+ GeeksforGeeks solutions.
           </motion.p>
 
-          {/* CTA buttons */}
+          {/* Action Buttons */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="mt-10 flex flex-wrap justify-center lg:justify-start gap-4"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5, duration: 0.6 }}
+            className="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-8"
           >
             <a
               href="#projects"
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full font-medium text-lg text-white bg-gradient-to-r from-pink-500 to-blue-500 shadow-lg hover:scale-105 transition-all duration-300"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-extrabold text-sm sm:text-base text-white bg-gradient-to-r from-pink-500 via-purple-600 to-cyan-500 shadow-xl shadow-pink-500/30 hover:scale-105 transition-all duration-300"
             >
-              View My Work
+              Explore My Work <ArrowUpRight className="w-5 h-5 font-bold" />
             </a>
+
             <a
               href="https://drive.google.com/file/d/1SgOOeGq1lRKYZzQWPO6HfMT0S8-ZiqXr/view?usp=drive_link"
-              download
-              className="inline-flex items-center justify-center px-6 py-3 rounded-full font-medium text-lg text-black bg-white hover:bg-gray-200 shadow-lg hover:scale-105 transition-all duration-300"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-extrabold text-sm sm:text-base text-white bg-white/15 hover:bg-white/25 border-2 border-white/30 backdrop-blur-md hover:scale-105 transition-all duration-300 shadow-lg"
             >
-              My Résumé
+              <FileText className="w-5 h-5 text-cyan-400 font-bold" /> View Resume
             </a>
           </motion.div>
 
-          {/* Social icons */}
+          {/* Social Links */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.8 }}
-            className="mt-10 flex flex-wrap justify-center lg:justify-start gap-5 text-2xl md:text-3xl"
+            transition={{ delay: 0.7, duration: 0.6 }}
+            className="flex items-center justify-center lg:justify-start gap-3"
           >
+            <span className="text-xs text-white uppercase tracking-widest font-extrabold mr-2 drop-shadow">Network:</span>
             {SOCIALS.map(({ icon: Icon, label, href }) => (
-              <motion.a
+              <a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={label}
-                className="text-gray-300"
-                variants={glowVariants}
-                initial="initial"
-                whileHover="hover"
-                whileTap="tap"
+                className="p-3 rounded-full bg-white/10 border border-white/20 text-white hover:text-pink-400 hover:border-pink-500/60 hover:bg-pink-500/20 transition-all duration-300 hover:-translate-y-1 backdrop-blur-md shadow-md"
               >
-                <Icon />
-              </motion.a>
+                <Icon className="w-5 h-5" />
+              </a>
             ))}
+          </motion.div>
+
+        </div>
+
+        {/* RIGHT COLUMN — Continuous 360 Rotating 3D Holographic AI Sphere Core */}
+        <div className="lg:col-span-5 flex items-center justify-center relative">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.85 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="w-full flex items-center justify-center"
+          >
+            <HeroSphereCore />
           </motion.div>
         </div>
 
-        {/* ── RIGHT SIDE — Avatar ────────────────────────────── */}
-        <div className="hidden lg:flex items-center justify-center">
-          <div className="relative">
-            {/* Glow orb behind avatar */}
-            <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none rounded-full"
-              style={{
-                width: "min(22vw, 410px)",
-                height: "min(22vw, 410px)",
-                background:
-                  "conic-gradient(from 0deg, #302663, #0bf8, #1cd8d2)",
-                filter: "blur(38px)",
-                opacity: 0.32,
-              }}
-            />
-            <motion.img
-              src={avatarImg}
-              alt="Shivam Keshari"
-              className="relative z-10 rounded-2xl object-contain select-none pointer-events-none"
-              style={{
-                right: "-30px",
-                width: "min(45vw, 280px)",
-                maxHeight: "90vh",
-              }}
-              initial={{ opacity: 0, y: 40, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-            />
-          </div>
-        </div>
       </div>
     </section>
   );

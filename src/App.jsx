@@ -1,45 +1,46 @@
 import { useState } from "react";
+import LoadingScreen from "./Componets/LoadingScreen";
+import FuturisticCityCanvas from "./Componets/3d/FuturisticCityCanvas";
 import Navbar from "./Componets/Navbar";
 import Home from "./Sections/Home";
 import About from "./Sections/About";
 import Skills from "./Sections/Skills";
 import Project from "./Sections/Project";
 import Experience from "./Sections/Experience";
+import Education from "./Sections/Education";
 import GithubStats from "./Sections/Testmonals";
 import Contact from "./Sections/Contact";
 import Footer from "./Sections/Footer";
-import ParticlesBackground from "./Componets/ParticleBackground";
 import CustomCursor from "./Componets/CustomCursor";
-import IntroAnimation from "./Componets/IntroAnimation";
+
 function App() {
-  const [pos, setPos] = useState({ x: 50, y: 50 });
+  const [loading, setLoading] = useState(true);
 
   return (
-    <div
-      onMouseMove={(e) =>
-        setPos({
-          x: (e.clientX / window.innerWidth) * 100,
-          y: (e.clientY / window.innerHeight) * 100,
-        })
-      }
-      className="relative text-white min-h-screen transition-all duration-300 ease-out"
-      style={{
-        backgroundColor: "#0a0a0f",
-        backgroundImage: `radial-gradient(circle at ${pos.x}% ${pos.y}%, rgba(255,138,0,0.35), rgba(229,46,113,0.25) 25%, rgba(59,130,246,0.15) 45%, transparent 65%)`,
-      }}
-    >
-        <IntroAnimation />
-      <CustomCursor />
-      <ParticlesBackground />
+    <div className="relative text-white min-h-screen selection:bg-pink-500 selection:text-white bg-[#050508] overflow-x-hidden">
+      {/* Futuristic Loading Initialization Screen */}
+      {loading && <LoadingScreen onComplete={() => setLoading(false)} />}
+
+      {/* 3D WebGL Procedural Futuristic Smart City & AI Core Canvas */}
+      <FuturisticCityCanvas />
+
+      {/* Floating 3D Translucent Glass Navigation */}
       <Navbar />
-      <Home />
-      <About />
-      <Skills />
-      <Project />
-      <Experience />
-      <GithubStats />
-      <Contact />
+
+      {/* Page Sections */}
+      <main className="relative z-10">
+        <Home />
+        <About />
+        <Skills />
+        <Project />
+        <Experience />
+        <Education />
+        <GithubStats />
+        <Contact />
+      </main>
+
       <Footer />
+      <CustomCursor />
     </div>
   );
 }
