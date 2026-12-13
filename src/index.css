@@ -1,64 +1,89 @@
 @import "tailwindcss";
 
-body {
-  font-family: "poppins", sans-serif;
-}
-
-h1,
-h2 {
-  font-family: "Roboto", sans-serif;
-}
-
-@layer utilities {
-  .gradient {
-    background: linear-gradient(-45deg, #ff8a00, #e52e71, #ff8a00);
-    background-size: 200% 200%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    animation: gradient-shift 4s ease infinite;
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", system-ui, sans-serif;
+    --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, monospace;
   }
 
-  .bg-gradient-page {
-    background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e);
-    background-size: 200% 200%;
-    animation: gradient-shift 10s ease infinite;
+  html {
+    background-color: #04060c;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    color-scheme: dark;
   }
 
-  @keyframes gradient-shift {
-    0% {
-      background-position: 0% 50%;
-    }
-    50% {
-      background-position: 100% 50%;
-    }
-    100% {
-      background-position: 0% 50%;
-    }
+  body {
+    font-family: var(--font-sans);
+    background-color: #04060c;
+    overflow-x: hidden;
   }
-}
-.multi-hover {
-  background: black;
-  color: white;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
-  transition: background 0.5s ease;
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
 }
 
-.multi-hover:hover {
-  background: linear-gradient(-45deg, black, white, orange, blue, red);
-  background-size: 400% 400%;
-  animation: multi-shift 5s ease infinite;
+/* Studio glass hardware panel — zero backdrop-filter re-sampling for locked 60fps scroll over canvas */
+.core-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(9, 14, 27, 0.91) 0%,
+    rgba(5, 8, 16, 0.88) 100%
+  );
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow:
+    0 14px 34px -14px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  contain: layout style;
 }
 
-@keyframes multi-shift {
-  0% {
-    background-position: 0% 50%;
+.core-panel-highlight {
+  border-color: rgba(34, 211, 238, 0.32);
+  box-shadow:
+    0 16px 40px -14px rgba(0, 0, 0, 0.78),
+    0 0 28px -12px rgba(34, 211, 238, 0.2),
+    inset 0 1px 0 rgba(34, 211, 238, 0.16);
+}
+
+/* Subtle custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #04060c;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #22d3ee, #3b82f6, #a855f7);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
   }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
