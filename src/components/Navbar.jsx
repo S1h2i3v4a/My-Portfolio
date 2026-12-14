@@ -1,22 +1,17 @@
 import { useState, useEffect } from "react";
-import { Menu, X, Compass, Film, Box, FileText } from "lucide-react";
+import { Menu, X, Compass, FileText } from "lucide-react";
 import { PROFILE } from "../data/portfolioData";
 
 const NAV_LINKS = [
-  { id: "hero", label: "Home" },
-  { id: "about", label: "About" },
-  { id: "skills", label: "Skills" },
-  { id: "projects", label: "Projects" },
-  { id: "journey", label: "Journey" },
-  { id: "contact", label: "Contact" },
+  { id: "hero", label: "Home", componentKey: null },
+  { id: "about", label: "About", componentKey: "about" },
+  { id: "skills", label: "Skills", componentKey: "skills" },
+  { id: "projects", label: "Projects", componentKey: "projects" },
+  { id: "journey", label: "Journey", componentKey: "journey" },
+  { id: "contact", label: "Contact", componentKey: "contact" },
 ];
 
-export default function Navbar({
-  activeChapter,
-  visualMode,
-  onToggleMode,
-  webglSupported,
-}) {
+export default function Navbar({ activeChapter, onNavigateSection, onReturnHome }) {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -26,8 +21,23 @@ export default function Navbar({
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const handleLinkClick = (e, link) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    if (link.id === "hero") {
+      onReturnHome?.();
+      return;
+    }
+    onNavigateSection?.(link.id, link.componentKey);
+  };
+
   const isNavActive = (id) => {
-    if (id === "journey" && (activeChapter === "architecture" || activeChapter === "experience")) {
+    if (
+      id === "journey" &&
+      (activeChapter === "experience" ||
+        activeChapter === "education" ||
+        activeChapter === "achievements")
+    ) {
       return true;
     }
     return activeChapter === id;
@@ -38,13 +48,14 @@ export default function Navbar({
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "py-3 bg-[#03050a]/82 backdrop-blur-xl border-b border-white/10"
+            ? "py-3 bg-[#03050a]/85 backdrop-blur-md border-b border-white/10"
             : "py-4 bg-gradient-to-b from-[#03050a]/80 to-transparent"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
           <a
             href="#hero"
+            onClick={(e) => handleLinkClick(e, NAV_LINKS[0])}
             className="flex items-center gap-3 group"
             aria-label="Return to Home"
           >
@@ -63,7 +74,7 @@ export default function Navbar({
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-[#080d1a]/75 p-1 backdrop-blur-xl"
+            className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-[#080d1a]/80 p-1"
           >
             {NAV_LINKS.map((link) => {
               const active = isNavActive(link.id);
@@ -71,6 +82,7 @@ export default function Navbar({
                 <a
                   key={link.id}
                   href={`#${link.id}`}
+                  onClick={(e) => handleLinkClick(e, link)}
                   className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                     active
                       ? "bg-gradient-to-r from-cyan-500/25 via-blue-500/25 to-purple-500/25 text-white border border-cyan-400/35 shadow-sm"
@@ -84,27 +96,6 @@ export default function Navbar({
           </nav>
 
           <div className="flex items-center gap-2.5">
-            {webglSupported && (
-              <button
-                type="button"
-                onClick={onToggleMode}
-                title="Switch visual mode"
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 font-mono text-[11px] font-medium text-slate-200 hover:border-cyan-400/40 hover:text-cyan-200 transition"
-              >
-                {visualMode === "sequence" ? (
-                  <>
-                    <Film className="h-3.5 w-3.5 text-cyan-300" />
-                    <span>Cinematic</span>
-                  </>
-                ) : (
-                  <>
-                    <Box className="h-3.5 w-3.5 text-purple-300" />
-                    <span>Spatial 3D</span>
-                  </>
-                )}
-              </button>
-            )}
-
             <a
               href={PROFILE.resumeUrl}
               target="_blank"
@@ -128,13 +119,13 @@ export default function Navbar({
       </header>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-40 flex flex-col justify-center bg-[#03050a]/96 px-8 backdrop-blur-2xl lg:hidden">
+        <div className="fixed inset-0 z-40 flex flex-col justify-center bg-[#03050a]/96 px-8 backdrop-blur-xl lg:hidden">
           <div className="space-y-3.5">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.id}
                 href={`#${link.id}`}
-                onClick={() => setMenuOpen(false)}
+                onClick={(e) => handleLinkClick(e, link)}
                 className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-5 py-3.5 text-lg font-semibold text-white hover:border-cyan-400/40 transition"
               >
                 <span>{link.label}</span>
@@ -143,34 +134,12 @@ export default function Navbar({
             ))}
           </div>
 
-          <div className="mt-6 flex flex-wrap gap-3">
-            {webglSupported && (
-              <button
-                type="button"
-                onClick={() => {
-                  onToggleMode();
-                  setMenuOpen(false);
-                }}
-                className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/5 py-3 font-mono text-xs text-slate-200"
-              >
-                {visualMode === "sequence" ? (
-                  <>
-                    <Box className="h-4 w-4 text-purple-300" />
-                    Switch to Spatial 3D
-                  </>
-                ) : (
-                  <>
-                    <Film className="h-4 w-4 text-cyan-300" />
-                    Switch to Cinematic
-                  </>
-                )}
-              </button>
-            )}
+          <div className="mt-6">
             <a
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 py-3 text-xs font-semibold text-cyan-200"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-cyan-400/40 bg-cyan-500/15 py-3 text-xs font-semibold text-cyan-200"
             >
               <FileText className="h-4 w-4" />
               Resume

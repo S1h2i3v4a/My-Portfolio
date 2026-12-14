@@ -1,92 +1,139 @@
-import { ArrowDownRight, ArrowUpRight, FileText, MapPin } from "lucide-react";
-import SocialIcon from "../components/SocialIcon";
-import { PROFILE, SOCIAL_LINKS } from "../data/portfolioData";
+import { Layers, RotateCcw, ArrowDown } from "lucide-react";
+import { COMPONENT_SECTIONS, PROFILE } from "../data/portfolioData";
 
-export default function HeroSection() {
+export default function HeroSection({
+  stage,
+  webglSupported,
+  onTriggerExplore,
+  onTriggerReassemble,
+  onSelectComponent,
+}) {
+  const isExploded = stage === "EXPLODED_INTERACTIVE";
+  const isExploding = stage === "EXPLODING";
+
   return (
     <section
       id="hero"
       data-chapter="hero"
-      className="relative z-10 flex min-h-screen items-center pt-24 pb-16 px-5 sm:px-8"
+      className="relative z-10 flex min-h-screen flex-col justify-between pt-20 sm:pt-24 pb-6 sm:pb-8 px-4 sm:px-8 pointer-events-none"
     >
-      <div className="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 items-center">
-        <div className="lg:col-span-5 core-panel core-panel-highlight rounded-3xl p-7 sm:p-9">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300">
-            <span className="h-2 w-2 rounded-full bg-cyan-400" />
-            01 // {PROFILE.brand} · EXPLORE MY WORLD
-          </div>
+      {/* Top-left compact identity introduction — keeps center 3D object dominant */}
+      <div className="mx-auto w-full max-w-7xl">
+        <div
+          id="hero-intro-card"
+          data-ui-interactive="true"
+          className={`pointer-events-auto max-w-md rounded-2xl border border-white/10 bg-[#040813]/75 p-3.5 sm:p-6 transition-all duration-500 ${
+            isExploded ? "lg:max-w-sm opacity-90" : "opacity-100"
+          }`}
+        >
+          <p className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-cyan-300">
+            {PROFILE.brand} · {PROFILE.tagline}
+          </p>
 
-          <h1 className="mt-5 text-4xl sm:text-5xl font-bold tracking-tight text-white leading-[1.06]">
+          <h1 className="mt-1 sm:mt-2 text-xl sm:text-4xl font-bold tracking-tight text-white">
             {PROFILE.name}
           </h1>
 
-          <p className="mt-2.5 text-base font-semibold text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400">
+          <p className="mt-0.5 sm:mt-1.5 text-[11px] sm:text-sm font-medium text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-blue-400 to-purple-400">
             {PROFILE.role}
           </p>
 
-          <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-300">
+          <p className="mt-2 hidden sm:block text-xs sm:text-sm leading-relaxed text-slate-300">
             {PROFILE.heroIntro}
           </p>
 
-          <div className="mt-4 inline-flex items-center gap-2 font-mono text-xs text-slate-400">
-            <MapPin className="h-3.5 w-3.5 text-cyan-300" />
-            <span>{PROFILE.location}</span>
-          </div>
+          <div className="mt-2.5 sm:mt-4 flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {webglSupported && !isExploded && !isExploding && (
+              <button
+                type="button"
+                onClick={onTriggerExplore}
+                className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 px-4 py-2 text-xs font-semibold text-slate-950 hover:brightness-110 transition"
+              >
+                <Layers className="h-3.5 w-3.5" />
+                <span>Explore Layers</span>
+              </button>
+            )}
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+            {webglSupported && isExploded && (
+              <button
+                type="button"
+                onClick={onTriggerReassemble}
+                className="inline-flex items-center gap-1.5 rounded-full border border-cyan-400/35 bg-cyan-500/15 px-4 py-2 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25 transition"
+              >
+                <RotateCcw className="h-3.5 w-3.5" />
+                <span>Reassemble</span>
+              </button>
+            )}
+
             <a
               href="#projects"
-              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 px-6 py-3 text-sm font-semibold text-slate-950 shadow-[0_10px_30px_-8px_rgba(34,211,238,0.65)] hover:brightness-110 transition"
+              onClick={(e) => {
+                if (webglSupported && onSelectComponent) {
+                  e.preventDefault();
+                  onSelectComponent("projects");
+                }
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:border-cyan-400/45 transition"
             >
               <span>View Projects</span>
-              <ArrowUpRight className="h-4 w-4" />
             </a>
 
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:border-cyan-400/50 hover:bg-white/10 transition"
+              onClick={(e) => {
+                if (webglSupported && onSelectComponent) {
+                  e.preventDefault();
+                  onSelectComponent("contact");
+                }
+              }}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-xs font-semibold text-slate-200 hover:border-cyan-400/45 transition"
             >
               <span>Contact Me</span>
-              <ArrowDownRight className="h-4 w-4 text-cyan-300" />
-            </a>
-
-            <a
-              href={PROFILE.resumeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-5 py-3 text-sm font-semibold text-cyan-200 hover:bg-cyan-500/20 transition"
-            >
-              <FileText className="h-4 w-4" />
-              <span>Resume</span>
             </a>
           </div>
 
-          <div className="mt-7 pt-5 border-t border-white/10 flex flex-wrap items-center gap-2">
-            {SOCIAL_LINKS.map((item) => (
-              <a
-                key={item.id}
-                href={item.href}
-                target={item.id === "email" ? undefined : "_blank"}
-                rel={item.id === "email" ? undefined : "noopener noreferrer"}
-                aria-label={item.label}
-                title={`${item.label} — ${item.handle}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-slate-300 hover:border-cyan-400/45 hover:text-cyan-200 transition"
-              >
-                <SocialIcon id={item.id} className="h-3.5 w-3.5" />
-                <span className="hidden sm:inline">{item.label}</span>
-              </a>
-            ))}
-          </div>
+          {/* Graceful fallback quick-select pills when WebGL is unavailable */}
+          {!webglSupported && (
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {COMPONENT_SECTIONS.map((sec) => (
+                <a
+                  key={sec.key}
+                  href={`#${sec.sectionId}`}
+                  className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 font-mono text-[10px] text-cyan-200 hover:bg-cyan-500/20 transition"
+                >
+                  {sec.label}
+                </a>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
-      <a
-        href="#about"
-        className="absolute bottom-6 left-1/2 -translate-x-1/2 hidden sm:inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#080d1a]/75 px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.2em] text-slate-300 backdrop-blur-md hover:border-cyan-400/40 hover:text-cyan-200 transition"
-      >
-        <span>Scroll to explore my world</span>
-        <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
-      </a>
+      {/* Bottom status / scroll indicator */}
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-4">
+        <div
+          data-ui-interactive="true"
+          className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#040813]/75 px-4 py-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-slate-300"
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
+          <span>
+            {isExploded
+              ? "Select any label or scroll to explore my world"
+              : isExploding
+              ? "Deconstructing layers..."
+              : "Hold 5s for interactive view or scroll down"}
+          </span>
+        </div>
+
+        <a
+          href="#about"
+          data-ui-interactive="true"
+          className="pointer-events-auto hidden sm:inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#040813]/75 px-4 py-1.5 font-mono text-[11px] uppercase tracking-wider text-slate-300 hover:border-cyan-400/40 hover:text-cyan-200 transition"
+        >
+          <span>Scroll Journey</span>
+          <ArrowDown className="h-3.5 w-3.5" />
+        </a>
+      </div>
     </section>
   );
 }

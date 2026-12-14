@@ -10,7 +10,7 @@ export const PROFILE = {
   resumeUrl:
     "https://drive.google.com/file/d/1SgOOeGq1lRKYZzQWPO6HfMT0S8-ZiqXr/view?usp=drive_link",
   heroIntro:
-    "Computer Science undergraduate engineering resilient MERN web applications, Java algorithmic solutions, and deep-learning computer vision pipelines.",
+    "Computer Science undergraduate building resilient MERN web applications, Java algorithmic solutions, and deep-learning computer vision pipelines.",
   summary:
     "Computer Science undergraduate with practical expertise in Full Stack Development (MERN), Applied Machine Learning, and Java. Solved 300+ DSA problems on LeetCode and 400+ on GeeksforGeeks. Experienced in developing responsive single-page web applications, building robust RESTful APIs, and implementing computer vision classification pipelines with an emphasis on scalable, clean architecture.",
   closingStatement:
@@ -71,7 +71,10 @@ export const EDUCATION = [
     location: "Prayagraj, UP",
     period: "2019 – 2022",
     score: "Class XII: 83.2%  •  Class X: 89.9%",
-    coursework: ["Qualified JEE Main", "Regional Mathematics Competition — 2nd Rank"],
+    coursework: [
+      "Qualified JEE Main",
+      "2nd Rank Cluster Level — Regional Mathematics Model Representation Competition",
+    ],
   },
 ];
 
@@ -251,25 +254,25 @@ export const ARCHIVE_PROJECTS = [
 
 export const ARCHITECTURE_PILLARS = [
   {
-    code: "ARCH // 01",
+    code: "FOCUS // 01",
     title: "Algorithmic Problem Solving",
     summary:
       "300+ DSA problems solved on LeetCode (1297 contest rating) and 400+ on GeeksforGeeks in Java — focused on Trees, Graphs, Dynamic Programming, Recursion, and Greedy optimization.",
   },
   {
-    code: "ARCH // 02",
+    code: "FOCUS // 02",
     title: "Resilient Full-Stack Systems",
     summary:
-      "Modular RESTful Express/Node.js controllers, stateless JWT & bcrypt security guards, and MongoDB $match/$group aggregation pipelines engineered for clean data flow.",
+      "Modular RESTful Express/Node.js controllers, stateless JWT & bcrypt security guards, and MongoDB aggregation pipelines engineered for clean data flow.",
   },
   {
-    code: "ARCH // 03",
+    code: "FOCUS // 03",
     title: "Applied ML & Vision Pipelines",
     summary:
       "End-to-end computer vision workflows uniting OpenCV preprocessing, normalization, and augmentation with Convolutional Neural Networks (EfficientNet, TensorFlow, Keras).",
   },
   {
-    code: "ARCH // 04",
+    code: "FOCUS // 04",
     title: "Core Engineering Foundations",
     summary:
       "Strong grounding in OOPs, DBMS, Operating Systems, Computer Networks, and LLD/HLD design patterns applied across coursework, hackathons, and open-source builds.",
@@ -393,13 +396,29 @@ export const DECONSTRUCTED_BEATS = [
   },
 ];
 
+/**
+ * Maps each of the 8 interactive 3D components to its exact visible label and destination section.
+ * Product/object names are strictly omitted from all visible UI.
+ */
+export const COMPONENT_SECTIONS = [
+  { key: "about", label: "ABOUT ME", sectionId: "about", accent: "cyan" },
+  { key: "skills", label: "TECHNICAL SKILLS", sectionId: "skills", accent: "blue" },
+  { key: "projects", label: "PROJECTS", sectionId: "projects", accent: "purple" },
+  { key: "experience", label: "EXPERIENCE", sectionId: "experience", accent: "cyan" },
+  { key: "journey", label: "MY JOURNEY", sectionId: "journey", accent: "blue" },
+  { key: "education", label: "EDUCATION", sectionId: "education", accent: "cyan" },
+  { key: "achievements", label: "ACHIEVEMENTS", sectionId: "achievements", accent: "purple" },
+  { key: "contact", label: "CONTACT", sectionId: "contact", accent: "cyan" },
+];
+
 export const CHAPTERS = [
   { id: "hero", label: "Home", subtitle: "The Core", index: "01" },
-  { id: "about", label: "About", subtitle: "Beyond the Surface", index: "02" },
-  { id: "skills", label: "Skills", subtitle: "Compute Layer", index: "03" },
-  { id: "projects", label: "Projects", subtitle: "Active Memory", index: "04" },
-  { id: "architecture", label: "Architecture", subtitle: "System Design", index: "05" },
-  { id: "experience", label: "Experience", subtitle: "Credentials", index: "06" },
-  { id: "journey", label: "Journey", subtitle: "Inside My Journey", index: "07" },
-  { id: "contact", label: "Contact", subtitle: "My Digital Universe", index: "08" },
+  { id: "about", label: "About", subtitle: "About Me", index: "02" },
+  { id: "skills", label: "Skills", subtitle: "Technical Skills", index: "03" },
+  { id: "projects", label: "Projects", subtitle: "Projects", index: "04" },
+  { id: "experience", label: "Experience", subtitle: "Experience", index: "05" },
+  { id: "journey", label: "Journey", subtitle: "My Journey", index: "06" },
+  { id: "education", label: "Education", subtitle: "Education", index: "07" },
+  { id: "achievements", label: "Achievements", subtitle: "Achievements", index: "08" },
+  { id: "contact", label: "Contact", subtitle: "Contact", index: "09" },
 ];

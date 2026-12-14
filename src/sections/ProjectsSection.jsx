@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Code2, ExternalLink, FolderGit2, ChevronDown, ChevronUp } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
+import ReturnCoreButton from "../components/ReturnCoreButton";
 import { ARCHIVE_PROJECTS, FEATURED_PROJECTS } from "../data/portfolioData";
 
-export default function ProjectsSection() {
+export default function ProjectsSection({ onReturnHome }) {
   const [showArchive, setShowArchive] = useState(false);
 
   return (
@@ -14,9 +15,12 @@ export default function ProjectsSection() {
     >
       <div className="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 items-center">
         <div className="lg:col-start-6 lg:col-span-7 core-panel rounded-3xl p-7 sm:p-9">
-          <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-500/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-purple-300">
-            <Code2 className="h-3.5 w-3.5" />
-            <span>04 // ACTIVE MEMORY · PROJECTS</span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/30 bg-purple-500/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-purple-300">
+              <Code2 className="h-3.5 w-3.5" />
+              <span>PROJECTS · FEATURED WORK</span>
+            </div>
+            <ReturnCoreButton onReturnHome={onReturnHome} />
           </div>
 
           <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Layers } from "lucide-react";
+import ReturnCoreButton from "../components/ReturnCoreButton";
 import { SKILL_CATEGORIES } from "../data/portfolioData";
 
 const ACCENT_RING = {
@@ -8,7 +9,7 @@ const ACCENT_RING = {
   purple: "border-purple-400/30 text-purple-200 bg-purple-500/10",
 };
 
-export default function SkillsSection() {
+export default function SkillsSection({ onReturnHome }) {
   const [selectedId, setSelectedId] = useState("all");
 
   const visible =
@@ -24,9 +25,12 @@ export default function SkillsSection() {
     >
       <div className="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 items-center">
         <div className="lg:col-span-7 core-panel rounded-3xl p-7 sm:p-9">
-          <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-blue-300">
-            <Layers className="h-3.5 w-3.5" />
-            <span>03 // COMPUTE LAYER · TECHNICAL SKILLS</span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-blue-400/30 bg-blue-500/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-blue-300">
+              <Layers className="h-3.5 w-3.5" />
+              <span>TECHNICAL SKILLS</span>
+            </div>
+            <ReturnCoreButton onReturnHome={onReturnHome} />
           </div>
 
           <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">

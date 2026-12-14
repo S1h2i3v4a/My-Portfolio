@@ -1,7 +1,8 @@
-import { Sparkles, GraduationCap, Code2 } from "lucide-react";
-import { EDUCATION, PROFILE } from "../data/portfolioData";
+import { Sparkles, Code2, GitBranch } from "lucide-react";
+import ReturnCoreButton from "../components/ReturnCoreButton";
+import { ARCHITECTURE_PILLARS, PROFILE } from "../data/portfolioData";
 
-export default function AboutSection() {
+export default function AboutSection({ onReturnHome }) {
   return (
     <section
       id="about"
@@ -9,18 +10,25 @@ export default function AboutSection() {
       className="relative z-10 flex min-h-screen items-center py-24 px-5 sm:px-8"
     >
       <div className="mx-auto w-full max-w-7xl grid grid-cols-1 lg:grid-cols-12 items-center">
-        <div className="lg:col-start-7 lg:col-span-6 core-panel rounded-3xl p-7 sm:p-9">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>02 // BEYOND THE SURFACE · ABOUT ME</span>
+        <div className="lg:col-start-6 lg:col-span-7 core-panel rounded-3xl p-7 sm:p-9">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300">
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>ABOUT ME · BEYOND THE SURFACE</span>
+            </div>
+            <ReturnCoreButton onReturnHome={onReturnHome} />
           </div>
 
           <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
-            Foundations, Clarity &amp; Craft
+            Foundations, Clarity &amp; Engineering Craft
           </h2>
 
           <p className="mt-4 text-sm sm:text-base leading-relaxed text-slate-300">
             {PROFILE.summary}
+          </p>
+
+          <p className="mt-2 font-mono text-xs text-cyan-300/90">
+            {PROFILE.degree} · {PROFILE.institution}
           </p>
 
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -52,30 +60,18 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <div className="mt-6 space-y-3">
-            <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-slate-400">
-              <GraduationCap className="h-3.5 w-3.5 text-cyan-300" />
-              <span>Academic Background</span>
-            </div>
-
-            {EDUCATION.map((edu) => (
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            {ARCHITECTURE_PILLARS.slice(0, 2).map((pillar) => (
               <div
-                key={edu.institution}
+                key={pillar.code}
                 className="rounded-2xl border border-white/10 bg-white/[0.025] p-4"
               >
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h3 className="text-sm sm:text-base font-semibold text-white">
-                    {edu.degree}
-                  </h3>
-                  <span className="font-mono text-[11px] text-cyan-300">
-                    {edu.period}
-                  </span>
+                <div className="flex items-center gap-2 font-mono text-[10px] text-cyan-300">
+                  <GitBranch className="h-3 w-3" />
+                  <span>{pillar.title}</span>
                 </div>
-                <p className="mt-1 text-xs sm:text-sm text-slate-300">
-                  {edu.institution} · {edu.location}
-                </p>
-                <p className="mt-1.5 font-mono text-xs font-medium text-blue-300">
-                  {edu.score}
+                <p className="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                  {pillar.summary}
                 </p>
               </div>
             ))}

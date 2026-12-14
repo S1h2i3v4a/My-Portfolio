@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   ExternalLink,
 } from "lucide-react";
+import ReturnCoreButton from "../components/ReturnCoreButton";
 import SocialIcon from "../components/SocialIcon";
 import { PROFILE, SOCIAL_LINKS } from "../data/portfolioData";
 
@@ -17,7 +18,7 @@ const SERVICE_ID = import.meta.env.VITE_SERVICE_ID;
 const TEMPLATE_ID = import.meta.env.VITE_TEMPLATE_ID;
 const PUBLIC_KEY = import.meta.env.VITE_PUBLIC_KEY;
 
-export default function ContactSection() {
+export default function ContactSection({ onReturnHome }) {
   const [copied, setCopied] = useState(false);
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [status, setStatus] = useState("idle");
@@ -74,9 +75,12 @@ export default function ContactSection() {
       <div className="mx-auto w-full max-w-6xl">
         <div className="core-panel core-panel-highlight rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300">
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>08 // MY DIGITAL UNIVERSE · CONNECT</span>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-2 rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-[0.2em] text-cyan-300">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>CONTACT · MY DIGITAL UNIVERSE</span>
+              </div>
+              <ReturnCoreButton onReturnHome={onReturnHome} />
             </div>
 
             <h2 className="mt-4 text-3xl sm:text-4xl font-bold tracking-tight text-white">
