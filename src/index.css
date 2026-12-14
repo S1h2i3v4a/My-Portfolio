@@ -8,15 +8,15 @@
   }
 
   html {
-    background-color: #04060c;
-    color: #f1f5f9;
+    background-color: #03050a;
+    color: #f8fafc;
     font-family: var(--font-sans);
     color-scheme: dark;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #04060c;
+    background-color: #03050a;
     overflow-x: hidden;
   }
 
@@ -39,35 +39,50 @@
   }
 }
 
-/* Studio glass hardware panel — zero backdrop-filter re-sampling for locked 60fps scroll over canvas */
-.core-panel {
+/* Crisp readability directly over live 3D frames without dark box backgrounds */
+.float-type {
+  text-shadow:
+    0 2px 18px rgba(2, 4, 10, 0.92),
+    0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+/* Soft edge-only atmospheric feathering behind editorial text columns (never boxes the 3D center) */
+.text-scrim-left {
   background: linear-gradient(
-    145deg,
-    rgba(9, 14, 27, 0.91) 0%,
-    rgba(5, 8, 16, 0.88) 100%
+    90deg,
+    rgba(3, 5, 10, 0.56) 0%,
+    rgba(3, 5, 10, 0.28) 65%,
+    rgba(3, 5, 10, 0) 100%
   );
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  box-shadow:
-    0 14px 34px -14px rgba(0, 0, 0, 0.72),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  contain: layout style;
+}
+
+.text-scrim-right {
+  background: linear-gradient(
+    270deg,
+    rgba(3, 5, 10, 0.56) 0%,
+    rgba(3, 5, 10, 0.28) 65%,
+    rgba(3, 5, 10, 0) 100%
+  );
+}
+
+/* Minimal translucent styling reserved only for small interactive elements (preloader / form inputs) */
+.core-panel {
+  background: rgba(6, 10, 20, 0.52);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .core-panel-highlight {
-  border-color: rgba(34, 211, 238, 0.32);
-  box-shadow:
-    0 16px 40px -14px rgba(0, 0, 0, 0.78),
-    0 0 28px -12px rgba(34, 211, 238, 0.2),
-    inset 0 1px 0 rgba(34, 211, 238, 0.16);
+  border-color: rgba(34, 211, 238, 0.35);
 }
 
-/* Subtle custom scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #04060c;
+  background: #03050a;
 }
 
 ::-webkit-scrollbar-thumb {

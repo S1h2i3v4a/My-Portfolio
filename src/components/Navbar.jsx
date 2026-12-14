@@ -48,18 +48,18 @@ export default function Navbar({ activeChapter, onNavigateSection, onReturnHome 
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
           scrolled
-            ? "py-3 bg-[#03050a]/85 backdrop-blur-md border-b border-white/10"
-            : "py-4 bg-gradient-to-b from-[#03050a]/80 to-transparent"
+            ? "py-3 bg-[#03050a]/80 backdrop-blur-md border-b border-white/10"
+            : "py-4 bg-transparent"
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
           <a
             href="#hero"
             onClick={(e) => handleLinkClick(e, NAV_LINKS[0])}
-            className="flex items-center gap-3 group"
+            className="flex items-center gap-3 group float-type"
             aria-label="Return to Home"
           >
-            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-cyan-400/40 bg-cyan-500/10 text-cyan-300 shadow-[0_0_20px_-6px_rgba(34,211,238,0.5)] transition-transform group-hover:scale-105">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full border border-cyan-400/45 text-cyan-300 transition-transform group-hover:scale-105">
               <Compass className="h-4 w-4" />
             </div>
             <div className="leading-tight">
@@ -74,7 +74,7 @@ export default function Navbar({ activeChapter, onNavigateSection, onReturnHome 
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-1 rounded-full border border-white/10 bg-[#080d1a]/80 p-1"
+            className="hidden lg:flex items-center gap-1"
           >
             {NAV_LINKS.map((link) => {
               const active = isNavActive(link.id);
@@ -83,10 +83,10 @@ export default function Navbar({ activeChapter, onNavigateSection, onReturnHome 
                   key={link.id}
                   href={`#${link.id}`}
                   onClick={(e) => handleLinkClick(e, link)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
+                  className={`px-3.5 py-1.5 text-xs font-medium tracking-wide transition-all float-type ${
                     active
-                      ? "bg-gradient-to-r from-cyan-500/25 via-blue-500/25 to-purple-500/25 text-white border border-cyan-400/35 shadow-sm"
-                      : "text-slate-300 hover:text-white hover:bg-white/5 border border-transparent"
+                      ? "text-cyan-300 border-b border-cyan-400"
+                      : "text-slate-300 hover:text-white border-b border-transparent"
                   }`}
                 >
                   {link.label}
@@ -100,7 +100,7 @@ export default function Navbar({ activeChapter, onNavigateSection, onReturnHome 
               href={PROFILE.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 bg-cyan-500/15 px-4 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-500/25 transition"
+              className="hidden sm:inline-flex items-center gap-1.5 rounded-full border border-cyan-400/40 px-4 py-1.5 text-xs font-semibold text-cyan-200 hover:bg-cyan-400/10 hover:border-cyan-300 transition float-type"
             >
               <FileText className="h-3.5 w-3.5" />
               <span>Resume</span>
@@ -110,7 +110,7 @@ export default function Navbar({ activeChapter, onNavigateSection, onReturnHome 
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-              className="lg:hidden rounded-xl border border-white/15 bg-white/5 p-2 text-white hover:border-cyan-400/40 transition"
+              className="lg:hidden rounded-full border border-white/20 p-2 text-white hover:border-cyan-400/50 transition"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>

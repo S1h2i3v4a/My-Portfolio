@@ -60,10 +60,44 @@ export default function App() {
     return () => mq.removeEventListener("change", update);
   }, []);
 
-  // ScrollTrigger coordinates Mode B across all 1,682 sequential frames
+  // ScrollTrigger + synchronous scroll listener coordinate Mode B across all 1,682 frames
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
+
+    const syncScrollState = () => {
+      if (scrollLockedRef.current) return;
+
+      const maxScroll = Math.max(
+        document.documentElement.scrollHeight - window.innerHeight,
+        1
+      );
+      const ratio = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
+      progressRef.current = ratio;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = `scaleX(${ratio})`;
+      }
+
+      const heroThreshold = window.innerHeight * 0.25;
+      if (window.scrollY > heroThreshold) {
+        if (
+          stageRef.current !== "SCROLL_EXPLORATION" &&
+          stageRef.current !== "SECTION_ACTIVE"
+        ) {
+          updateStage("SCROLL_EXPLORATION");
+        }
+      } else if (window.scrollY <= window.innerHeight * 0.08) {
+        if (
+          stageRef.current === "SCROLL_EXPLORATION" ||
+          stageRef.current === "SECTION_ACTIVE"
+        ) {
+          setSelectedKey(null);
+          updateStage("EXPLODED_INTERACTIVE");
+        }
+      }
+    };
+
+    window.addEventListener("scroll", syncScrollState, { passive: true });
 
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
@@ -71,32 +105,7 @@ export default function App() {
         start: "top top",
         end: "bottom bottom",
         scrub: true,
-        onUpdate: (self) => {
-          if (scrollLockedRef.current) return;
-
-          progressRef.current = self.progress;
-          if (progressBarRef.current) {
-            progressBarRef.current.style.transform = `scaleX(${self.progress})`;
-          }
-
-          const heroThreshold = window.innerHeight * 0.25;
-          if (window.scrollY > heroThreshold) {
-            if (
-              stageRef.current !== "SCROLL_EXPLORATION" &&
-              stageRef.current !== "SECTION_ACTIVE"
-            ) {
-              updateStage("SCROLL_EXPLORATION");
-            }
-          } else if (window.scrollY <= window.innerHeight * 0.08) {
-            if (
-              stageRef.current === "SCROLL_EXPLORATION" ||
-              stageRef.current === "SECTION_ACTIVE"
-            ) {
-              setSelectedKey(null);
-              updateStage("EXPLODED_INTERACTIVE");
-            }
-          }
-        },
+        onUpdate: syncScrollState,
       });
 
       const sections = el.querySelectorAll("[data-chapter]");
@@ -112,7 +121,10 @@ export default function App() {
       });
     }, containerRef);
 
-    return () => ctx.revert();
+    return () => {
+      window.removeEventListener("scroll", syncScrollState);
+      ctx.revert();
+    };
   }, [updateStage]);
 
   const handleLoadProgress = useCallback((pct) => setLoadProgress(pct), []);
@@ -130,7 +142,9 @@ export default function App() {
   const handleExplodeComplete = useCallback(() => {
     if (
       stageRef.current === "EXPLODING" ||
-      stageRef.current === "ASSEMBLED_INTRO"
+      stageRef.current === "ASSEMBLED_INTRO" ||
+      stageRef.current === "ASSEMBLED_IDLE" ||
+      stageRef.current === "REASSEMBLY"
     ) {
       updateStage("EXPLODED_INTERACTIVE");
     }
@@ -193,16 +207,20 @@ export default function App() {
         scrollLockedRef.current = true;
         setSelectedKey(null);
         window.scrollTo({ top: 0, behavior: "instant" });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
         progressRef.current = 0;
         if (progressBarRef.current) {
           progressBarRef.current.style.transform = "scaleX(0)";
         }
+        ScrollTrigger.update();
         setActiveChapter("hero");
         updateStage("REASSEMBLY");
         setReassembleTrigger((n) => n + 1);
         setTimeout(() => {
+          window.scrollTo({ top: 0, behavior: "instant" });
           scrollLockedRef.current = false;
-        }, 160);
+        }, 200);
         return;
       }
 
@@ -231,10 +249,24 @@ export default function App() {
   }, [handleNavigateSection]);
 
   const handleTriggerExplore = useCallback(() => {
+    clearTimeout(zoomTimerRef.current);
+    scrollLockedRef.current = false;
+    setSelectedKey(null);
+    if (window.scrollY > window.innerHeight * 0.08) {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      progressRef.current = 0;
+      if (progressBarRef.current) {
+        progressBarRef.current.style.transform = "scaleX(0)";
+      }
+    }
+    updateStage("EXPLODING");
     setExplosionTrigger((n) => n + 1);
-  }, []);
+  }, [updateStage]);
 
   const handleTriggerReassemble = useCallback(() => {
+    clearTimeout(zoomTimerRef.current);
+    scrollLockedRef.current = false;
+    setSelectedKey(null);
     updateStage("REASSEMBLY");
     setReassembleTrigger((n) => n + 1);
   }, [updateStage]);

@@ -688,10 +688,12 @@ export default function FrameSequenceStage({
       }
 
       // Project calibrated interactive labels & radial spotlight
-      const showLabels = curStage === "EXPLODED_INTERACTIVE";
-      const vw = window.innerWidth;
+      const showLabels =
+        curStage === "EXPLODED_INTERACTIVE" &&
+        window.scrollY <= window.innerHeight * 0.22;
+      const vw = document.documentElement.clientWidth || window.innerWidth;
       const vh = window.innerHeight;
-      const dprX = cw / Math.max(vw, 1);
+      const dprX = cw / Math.max(window.innerWidth, 1);
       const dprY = ch / Math.max(vh, 1);
       const heroCardEl = document.getElementById("hero-intro-card");
       const heroRect = heroCardEl ? heroCardEl.getBoundingClientRect() : null;
@@ -706,8 +708,10 @@ export default function FrameSequenceStage({
         if (!showLabels) {
           lblEl.style.opacity = "0";
           lblEl.style.pointerEvents = "none";
+          lblEl.style.visibility = "hidden";
           return;
         }
+        lblEl.style.visibility = "visible";
 
         const compX = (dx + item.nx * dw) / dprX;
         const compY = (dy + item.ny * dh) / dprY;
@@ -719,7 +723,7 @@ export default function FrameSequenceStage({
 
         const w = lblEl.offsetWidth || 126;
         const h = lblEl.offsetHeight || 29;
-        const halfW = w * 0.5 + 8;
+        const halfW = w * 0.5 + (isMobile ? 10 : 8);
         const halfH = h * 0.5 + 6;
         const minY = isMobile && heroRect ? Math.max(heroRect.bottom + 12 + halfH, 74) : 74;
         const maxY = vh - (isMobile ? 56 : 64) - halfH;
@@ -782,7 +786,7 @@ export default function FrameSequenceStage({
                   }
                 }
                 a.x = Math.min(Math.max(a.x, a.halfW), vw - a.halfW);
-                b.x = Math.min(Math.max(b.x, b.halfW), vw - a.halfW);
+                b.x = Math.min(Math.max(b.x, b.halfW), vw - b.halfW);
                 a.y = Math.min(Math.max(a.y, a.minY), a.maxY);
                 b.y = Math.min(Math.max(b.y, b.minY), b.maxY);
               }
@@ -790,10 +794,12 @@ export default function FrameSequenceStage({
           }
         }
 
-        boxes.forEach(({ el, x, y }) => {
-          el.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0) translate(-50%, -50%)`;
-          el.style.opacity = "1";
-          el.style.pointerEvents = "auto";
+        boxes.forEach((box) => {
+          box.x = Math.min(Math.max(box.x, box.halfW), vw - box.halfW);
+          box.y = Math.min(Math.max(box.y, box.minY), box.maxY);
+          box.el.style.transform = `translate3d(${Math.round(box.x)}px, ${Math.round(box.y)}px, 0) translate(-50%, -50%)`;
+          box.el.style.opacity = "1";
+          box.el.style.pointerEvents = "auto";
         });
       }
     };
@@ -815,11 +821,12 @@ export default function FrameSequenceStage({
     <>
       <div className="fixed inset-0 z-0 pointer-events-none" aria-hidden="true">
         <canvas ref={canvasRef} className="w-full h-full block" />
+        {/* Ultra-light corner feathering only; preserves 100% full brightness & contrast of the 3D scene */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "radial-gradient(circle at 56% 48%, rgba(3,5,10,0.05) 26%, rgba(3,5,10,0.5) 78%, rgba(3,5,10,0.9) 100%)",
+              "radial-gradient(circle at 54% 48%, rgba(3,5,10,0) 58%, rgba(3,5,10,0.28) 100%)",
           }}
         />
         <div
@@ -829,7 +836,7 @@ export default function FrameSequenceStage({
         />
       </div>
 
-      {/* Minimal Interactive Component Section Labels */}
+      {/* Minimal Floating Component Section Labels (transparent typography directly over components) */}
       <div
         className={`pointer-events-none fixed inset-0 z-[25] transition-opacity duration-300 ${
           showLabels ? "opacity-100" : "opacity-0"
@@ -855,20 +862,24 @@ export default function FrameSequenceStage({
               onClick={() => onSelectComponent?.(item.key)}
               tabIndex={showLabels ? 0 : -1}
               style={{ opacity: 0 }}
-              className={`fixed top-0 left-0 flex items-center gap-2 rounded-full px-3 py-1.5 transition-[opacity,border-color,background-color] duration-200 cursor-pointer ${
+              className={`fixed top-0 left-0 flex items-center gap-2 px-2.5 py-1.5 bg-transparent transition-all duration-200 cursor-pointer float-type ${
                 isHover
-                  ? "border border-cyan-300/85 bg-[#050b18]/92 text-white shadow-[0_0_24px_rgba(34,211,238,0.45)]"
-                  : "border border-cyan-400/35 bg-[#040812]/80 text-cyan-100 hover:border-cyan-300/75"
+                  ? "text-cyan-300 scale-105"
+                  : "text-slate-100 hover:text-cyan-200"
               }`}
             >
               <span
-                className={`h-1.5 w-1.5 rounded-full transition-transform ${
+                className={`h-1.5 w-1.5 rounded-full transition-all ${
                   isHover
-                    ? "bg-cyan-300 scale-125 shadow-[0_0_8px_#22d3ee]"
-                    : "bg-cyan-400"
+                    ? "bg-cyan-300 scale-150 shadow-[0_0_10px_#22d3ee]"
+                    : "bg-cyan-400 shadow-[0_0_6px_rgba(34,211,238,0.85)]"
                 }`}
               />
-              <span className="font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.16em] whitespace-nowrap">
+              <span
+                className={`font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.18em] whitespace-nowrap border-b pb-0.5 transition-colors ${
+                  isHover ? "border-cyan-300/90" : "border-cyan-400/35"
+                }`}
+              >
                 {item.label}
               </span>
             </button>
