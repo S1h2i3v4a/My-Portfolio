@@ -38,7 +38,7 @@ export default function HeroSection({
             {PROFILE.role}
           </p>
 
-          <p className="mt-2 hidden sm:block text-xs sm:text-sm leading-relaxed text-slate-300">
+          <p className={`mt-2 text-xs sm:text-sm leading-relaxed text-slate-300 ${isExploded ? "hidden" : "hidden sm:block"}`}>
             {PROFILE.heroIntro}
           </p>
 

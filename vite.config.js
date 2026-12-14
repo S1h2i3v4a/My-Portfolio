@@ -10,7 +10,6 @@ export default defineConfig({
       output: {
         manualChunks: {
           "react-vendor": ["react", "react-dom"],
-          "three-core": ["three"],
           "gsap-core": ["gsap"],
         },
       },
