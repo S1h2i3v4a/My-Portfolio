@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-const ANCHOR_SHEETS = [0, 12, 24, 38, 50, 60, 70, 80, 92, 105];
+const ANCHOR_RATIOS = [0, 0.12, 0.24, 0.36, 0.48, 0.6, 0.72, 0.84, 0.94, 1];
 
 export default function FrameSequencePlayer({
   progressRef,
@@ -26,7 +26,7 @@ export default function FrameSequencePlayer({
   useEffect(() => {
     let cancelled = false;
     const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-    const maxCacheSheets = isMobile ? 16 : 48;
+    const maxCacheSheets = isMobile ? 16 : 56;
 
     const evictIfNeeded = () => {
       const cache = sheetCacheRef.current;
@@ -86,7 +86,6 @@ export default function FrameSequencePlayer({
       }
     };
 
-    // Priority-driven single-concurrency queue so decoding never causes scroll jank
     const pumpQueue = async () => {
       if (workerActiveRef.current || cancelled) return;
       workerActiveRef.current = true;
@@ -148,7 +147,11 @@ export default function FrameSequencePlayer({
         setManifestLoaded(true);
         onLoadProgress?.(32);
 
-        const anchors = ANCHOR_SHEETS.filter((s) => s < manifest.totalSheets);
+        const maxIdx = Math.max(manifest.totalSheets - 1, 0);
+        const anchors = Array.from(
+          new Set(ANCHOR_RATIOS.map((r) => Math.round(r * maxIdx)))
+        );
+
         let done = 0;
         for (const sIdx of anchors) {
           if (cancelled) break;
@@ -168,17 +171,17 @@ export default function FrameSequencePlayer({
           const scheduleNext = () => {
             if (cancelled || s >= manifest.totalSheets) return;
             const sinceScroll = performance.now() - lastScrollTimeRef.current;
-            if (sinceScroll < 220) {
-              setTimeout(scheduleNext, 220);
+            if (sinceScroll < 240) {
+              setTimeout(scheduleNext, 240);
               return;
             }
             if (!sheetCacheRef.current.has(s) && !inFlightRef.current.has(s)) {
               enqueueSheet(s, false);
             }
             s += 1;
-            setTimeout(scheduleNext, 60);
+            setTimeout(scheduleNext, 45);
           };
-          setTimeout(scheduleNext, 400);
+          setTimeout(scheduleNext, 350);
         }
       } catch {
         if (!cancelled) {
@@ -206,7 +209,7 @@ export default function FrameSequencePlayer({
     };
   }, [onLoadProgress, onReady]);
 
-  // Scroll-synchronized canvas renderer (zero autoplay, minimal fill-rate overhead)
+  // Scroll-synchronized canvas renderer (zero autoplay, sharp HD output)
   useEffect(() => {
     if (!active) return;
     const canvas = canvasRef.current;
@@ -216,10 +219,11 @@ export default function FrameSequencePlayer({
 
     const resize = () => {
       const isMobile = window.innerWidth < 768;
-      // Match backing resolution to viewport cleanly without unnecessary oversampling
-      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.15);
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = "high";
       lastDrawnFrameRef.current = -1;
     };
 
@@ -284,6 +288,7 @@ export default function FrameSequencePlayer({
       if (req && targetMeta) {
         req(targetMeta.sheet);
         req(targetMeta.sheet + 1);
+        req(targetMeta.sheet + 2);
         req(targetMeta.sheet - 1);
       }
 
